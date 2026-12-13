@@ -1412,6 +1412,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "fontique"
+version = "0.13.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "eb17c03da08e75b2a84346a7548f34c038fa24d9d5cb12b1ed18c1ea8dbe86d8"
+dependencies = [
+ "hashbrown 0.17.2",
+ "linebender_resource_handle",
+ "memmap2",
+ "objc2 0.6.5",
+ "objc2-core-foundation",
+ "objc2-core-text",
+ "objc2-foundation 0.3.2",
+ "parlance",
+ "read-fonts 0.46.0",
+ "roxmltree 0.21.2",
+ "smallvec",
+ "windows",
+ "windows-core",
+ "yeslogic-fontconfig-sys",
+]
+
+[[package]]
 name = "foreign-types"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3213,7 +3235,7 @@ version = "0.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "61bd0c0c1737f0b3d3726dc06b225083af213b61913e4fbae1670613a106c6ce"
 dependencies = [
- "fontique",
+ "fontique 0.12.0",
  "hashbrown 0.17.2",
  "linebender_resource_handle",
  "parlance",
@@ -3242,7 +3264,7 @@ name = "parley_engine"
 version = "0.12.0"
 source = "git+https://github.com/anomalyco/rune?rev=657ec3e90ec15812630dc2107ba9dc0866eae9e1#657ec3e90ec15812630dc2107ba9dc0866eae9e1"
 dependencies = [
- "fontique",
+ "fontique 0.12.0",
  "harfrust 0.12.0",
  "hashbrown 0.17.2",
  "icu_locale_core",
@@ -4061,7 +4083,7 @@ version = "0.0.1"
 source = "git+https://github.com/anomalyco/rune?rev=657ec3e90ec15812630dc2107ba9dc0866eae9e1#657ec3e90ec15812630dc2107ba9dc0866eae9e1"
 dependencies = [
  "bytemuck",
- "fontique",
+ "fontique 0.12.0",
  "icu_properties",
  "icu_segmenter",
  "objc2-core-foundation",
@@ -4649,7 +4671,7 @@ dependencies = [
 name = "strata-app"
 version = "0.0.1"
 dependencies = [
- "fontique",
+ "fontique 0.13.0",
  "futures-lite",
  "gio",
  "gio-unix",
