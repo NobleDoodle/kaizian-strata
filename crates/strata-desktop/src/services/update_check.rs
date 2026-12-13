@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 
 use super::update_install::{
     InstallRequest, UPDATE_MANIFEST_ASSETS, UpdateMethod, aur_repository_version,
-    omarchy_repository_version, package_repository_version,
+    kaizian_repository_version, package_repository_version,
 };
 use super::{
     DocumentBlock,
@@ -731,8 +731,8 @@ pub fn check_for_updates(
             let result = match update_method {
                 UpdateMethod::InPlace => fetch_update(channel, &installed, force),
                 UpdateMethod::Aur => fetch_package_update(&installed, aur_repository_version),
-                UpdateMethod::Omarchy => {
-                    fetch_package_update(&installed, omarchy_repository_version)
+                UpdateMethod::Kaizian => {
+                    fetch_package_update(&installed, kaizian_repository_version)
                 }
                 UpdateMethod::Pacman => {
                     fetch_package_update(&installed, package_repository_version)

@@ -104,7 +104,7 @@ fn x11(maximized: bool) -> WindowChrome {
 
 fn open(g: &mut Gallery, dark: bool, mode: Mode) {
     g.open("x1", dark);
-    let id = if dark { "tokyo-night" } else { "omarchy-light" };
+    let id = if dark { "tokyo-night" } else { "kaizian-light" };
     let file = Some(FILE);
     let (overrides, present) = reload::read(file.map(str::as_bytes));
     let window = ShellWindow {

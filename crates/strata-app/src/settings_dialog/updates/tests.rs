@@ -43,7 +43,7 @@ use crate::{
     settings_dialog::tests::{click, has_state, press},
     shell,
     startup::{self, UiThread},
-    terminal::OMARCHY_PRESENTATION_LAUNCHER,
+    terminal::KAIZIAN_PRESENTATION_LAUNCHER,
     test_support::{
         PATIENCE, hosted, in_own_process,
         view::{self, idle},
@@ -52,7 +52,7 @@ use crate::{
 
 const MODULE: &str = "settings_dialog::updates::tests";
 const CHANNEL_KEY: &str = "settings-choice-release-channel-toggle";
-const OMARCHY_TOML: &str = "manager = \"Omarchy\"\npackage = \"strata\"\nchannel = \"stable\"\n";
+const KAIZIAN_TOML: &str = "manager = \"Kaizian\"\npackage = \"strata\"\nchannel = \"stable\"\n";
 
 type CheckCalls = Rc<RefCell<Vec<(Channel, UpdateMethod, bool, mpsc::Sender<UpdateCheck>)>>>;
 type InstallSessions = Rc<RefCell<Vec<(InstallCancel, mpsc::Sender<UpdateInstall>)>>>;
@@ -91,8 +91,8 @@ fn all_text(node: &Value) -> String {
         .collect::<Vec<_>>()
         .join("\n")
 }
-fn omarchy_managed() -> ManagedInstall {
-    toml::from_str(OMARCHY_TOML).unwrap()
+fn kaizian_managed() -> ManagedInstall {
+    toml::from_str(KAIZIAN_TOML).unwrap()
 }
 fn release(ver: &str, kind: BuildKind, notes: &str) -> (ReleaseMetadata, InstallRequest) {
     let tag = format!("v{ver}");
@@ -162,7 +162,7 @@ fn channel_and_status_helpers_match_expected_rules() {
     for (ch, m, want) in [
         (Channel::Nightly, UpdateMethod::InPlace, Channel::Nightly),
         (Channel::Preview, UpdateMethod::Aur, Channel::Preview),
-        (Channel::Nightly, UpdateMethod::Omarchy, Channel::Stable),
+        (Channel::Nightly, UpdateMethod::Kaizian, Channel::Stable),
         (Channel::Preview, UpdateMethod::Pacman, Channel::Stable),
     ] {
         assert_eq!(effective_update_channel(ch, m), want);
@@ -192,14 +192,14 @@ fn channel_and_status_helpers_match_expected_rules() {
         ),
         Some(("Update: ", "v2.1", " · tail"))
     );
-    let managed = omarchy_managed();
+    let managed = kaizian_managed();
     assert!(
         !show_release_channel(None, None)
             && show_release_channel(None, Some(&managed))
             && show_release_channel(Some(UpdateMethod::InPlace), None)
     );
     for m in [
-        UpdateMethod::Omarchy,
+        UpdateMethod::Kaizian,
         UpdateMethod::Pacman,
         UpdateMethod::Aur,
     ] {
@@ -433,13 +433,13 @@ fn run_channel_and_managed(mut host: Offscreen) {
     click(&mut host, ACTION_BUTTON_KEY);
     host.runtime().update(on_action_press);
     assert!(checks.borrow().is_empty() && disabled(&host, ACTION_BUTTON_KEY));
-    cbs.borrow_mut().pop().unwrap()(UpdateMethod::Omarchy);
+    cbs.borrow_mut().pop().unwrap()(UpdateMethod::Kaizian);
     wait(&mut host, |_| checks.borrow().len() == 1);
     let tx0 = {
         let c = checks.borrow();
         assert_eq!(
             (c[0].0, c[0].1, c[0].2),
-            (Channel::Stable, UpdateMethod::Omarchy, true)
+            (Channel::Stable, UpdateMethod::Kaizian, true)
         );
         c[0].3.clone()
     };
@@ -448,12 +448,12 @@ fn run_channel_and_managed(mut host: Offscreen) {
         matches!(
             ups(h).phase,
             UpdatePhase::Available {
-                method: UpdateMethod::Omarchy,
+                method: UpdateMethod::Kaizian,
                 ..
             }
         )
     });
-    assert_eq!(label(&host, ACTION_BUTTON_KEY), tr("Open Omarchy Update"));
+    assert_eq!(label(&host, ACTION_BUTTON_KEY), tr("Open Kaizian Update"));
 
     host.runtime()
         .update(|a, _| shell::saved(a).change(|s| s.check_for_updates = true));
@@ -468,7 +468,7 @@ fn run_channel_and_managed(mut host: Offscreen) {
     idle(&mut host);
     assert!(host.app().settings_dialog.open_choice.is_none() && !has(&host, CHANNEL_KEY));
 
-    ups_mut(&mut host).set_test_install(UpdateMethod::Omarchy, Some(omarchy_managed()));
+    ups_mut(&mut host).set_test_install(UpdateMethod::Kaizian, Some(kaizian_managed()));
     idle(&mut host);
     assert!(disabled(&host, CHANNEL_KEY) && has(&host, MANAGED_BANNER_KEY));
 
@@ -495,21 +495,21 @@ fn run_channel_and_managed(mut host: Offscreen) {
 }
 
 #[test]
-fn omarchy_update_launcher_prefers_floating_falls_back_and_integrates_with_ui() {
+fn kaizian_update_launcher_prefers_floating_falls_back_and_integrates_with_ui() {
     for (floating, has_term, want_f, want_t) in [
-        (true, true, vec!["omarchy-update"], vec![]),
-        (false, true, vec![], vec!["-- omarchy update"]),
+        (true, true, vec!["kaizian-update"], vec![]),
+        (false, true, vec![], vec!["-- kaizian update"]),
         (false, false, vec![], vec![]),
     ] {
         let dir = tempfile::tempdir().unwrap();
         let (flog, tlog) = (dir.path().join("f.log"), dir.path().join("t.log"));
         if floating {
-            write_logger(dir.path(), OMARCHY_PRESENTATION_LAUNCHER, &flog);
+            write_logger(dir.path(), KAIZIAN_PRESENTATION_LAUNCHER, &flog);
         }
         if has_term {
             write_logger(dir.path(), "xdg-terminal-exec", &tlog);
         }
-        let res = install::spawn_omarchy_update_process(
+        let res = install::spawn_kaizian_update_process(
             Some(dir.path().as_os_str()),
             Some(OsStr::new("")),
             None,
@@ -528,12 +528,12 @@ fn omarchy_update_launcher_prefers_floating_falls_back_and_integrates_with_ui() 
     let dir = tempfile::tempdir().unwrap();
     write_logger(
         dir.path(),
-        OMARCHY_PRESENTATION_LAUNCHER,
+        KAIZIAN_PRESENTATION_LAUNCHER,
         &dir.path().join("f.log"),
     );
     write_logger(dir.path(), "xdg-terminal-exec", &dir.path().join("t.log"));
     let path = format!(
-        "{MODULE}::omarchy_update_launcher_prefers_floating_falls_back_and_integrates_with_ui"
+        "{MODULE}::kaizian_update_launcher_prefers_floating_falls_back_and_integrates_with_ui"
     );
     let env = [
         ("PATH", dir.path().as_os_str()),
@@ -544,7 +544,7 @@ fn omarchy_update_launcher_prefers_floating_falls_back_and_integrates_with_ui() 
         let (flog, tlog) = (p.join("f.log"), p.join("t.log"));
         let mut host = Offscreen::new(UiThread::claim().unwrap(), startup::load_settings());
         let u = ups_mut(&mut host);
-        u.set_test_install(UpdateMethod::Omarchy, Some(omarchy_managed()));
+        u.set_test_install(UpdateMethod::Kaizian, Some(kaizian_managed()));
         u.check_hook = Some(Rc::new(|_, _, _, _| {
             let (tx, rx) = mpsc::channel();
             send_avail(&tx, "9.2.0", BuildKind::Stable, "");
@@ -555,7 +555,7 @@ fn omarchy_update_launcher_prefers_floating_falls_back_and_integrates_with_ui() 
         click(&mut host, ACTION_BUTTON_KEY);
         wait(&mut host, is_available);
         click(&mut host, ACTION_BUTTON_KEY);
-        wait(&mut host, |_| logged(&flog) == ["omarchy-update"]);
+        wait(&mut host, |_| logged(&flog) == ["kaizian-update"]);
         assert!(logged(&tlog).is_empty());
     });
 }

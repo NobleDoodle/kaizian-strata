@@ -5,9 +5,9 @@ mod launcher;
 mod tests;
 
 #[cfg(test)]
-pub(crate) use launcher::OMARCHY_PRESENTATION_LAUNCHER;
+pub(crate) use launcher::KAIZIAN_PRESENTATION_LAUNCHER;
 pub(crate) use launcher::{
-    Emulator, installed_known, no_terminal_message, omarchy_presentation_command,
+    Emulator, installed_known, no_terminal_message, kaizian_presentation_command,
     preferred_command, spawn_reaped,
 };
 

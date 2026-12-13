@@ -258,15 +258,15 @@ fn strata_queries_matching_typos_cjk_unicode_and_title_ranges() {
     let cjk = translated(vec![
         IndexRow::new("video", "general", "硬件加速视频预览"),
         IndexRow::new("default-directory", "general", "デフォルトのディレクトリ"),
-        IndexRow::new("omarchy-variant", "general", "Omarchy 主题变体"),
+        IndexRow::new("kaizian-variant", "general", "Kaizian 主题变体"),
     ]);
     assert_eq!(
         (
             find(&cjk, "视频预览").1,
             find(&cjk, "の").1,
-            find(&cjk, "Omarchy主题变体").1
+            find(&cjk, "Kaizian主题变体").1
         ),
-        (vec!["video".into()], vec![], vec!["omarchy-variant".into()])
+        (vec!["video".into()], vec![], vec!["kaizian-variant".into()])
     );
 
     // title_ranges: prefixes, typos, unicode lowercasing (Greek/Turkish), byte boundaries.

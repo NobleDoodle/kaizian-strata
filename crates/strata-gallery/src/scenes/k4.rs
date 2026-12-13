@@ -72,7 +72,7 @@ pub struct Demo {
 
 /// The scene's theme at Strata's default settings.
 fn base(dark: bool) -> Look {
-    let id = if dark { "tokyo-night" } else { "omarchy-light" };
+    let id = if dark { "tokyo-night" } else { "kaizian-light" };
     bundled_theme(id)
         .unwrap_or_else(|| panic!("{id} is bundled"))
         .look()

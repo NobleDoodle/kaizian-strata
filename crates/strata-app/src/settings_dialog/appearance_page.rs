@@ -14,7 +14,7 @@ use strata_desktop::{
         bindings::{TEXT_LARGER, TEXT_RESET, TEXT_SMALLER},
     },
     settings::{
-        CornerRoundness, FileIconColors, OmarchyVariant, Preferences, ScrollbarHoverWidth, TextSize,
+        CornerRoundness, FileIconColors, KaizianVariant, Preferences, ScrollbarHoverWidth, TextSize,
     },
 };
 use strata_kit::{
@@ -137,18 +137,18 @@ fn theme_source_section(ctx: PageCtx<'_>, menu_layer: &mut Vec<El>) -> Option<El
     let prefs = shell::preferences(app);
     let themes = shell::themes(app);
     let system_avail = themes.system_available();
-    let omarchy_avail = themes.omarchy_available();
+    let kaizian_avail = themes.kaizian_available();
     let follows_system = system_avail && prefs.mode == "system";
-    let follows_omarchy = omarchy_avail && prefs.mode == "omarchy";
+    let follows_kaizian = kaizian_avail && prefs.mode == "kaizian";
 
     let mut rows = Vec::new();
     if system_avail {
         rows.push(follow_system_row(ctx, follows_system));
     }
-    if omarchy_avail {
-        rows.extend(follow_omarchy_rows(ctx, follows_omarchy, menu_layer));
+    if kaizian_avail {
+        rows.extend(follow_kaizian_rows(ctx, follows_kaizian, menu_layer));
     }
-    rows.push(current_theme_row(ctx, (follows_system, follows_omarchy)));
+    rows.push(current_theme_row(ctx, (follows_system, follows_kaizian)));
     group_card(&app.look, rows)
 }
 
@@ -171,45 +171,45 @@ fn follow_system_row(ctx: PageCtx<'_>, follows_system: bool) -> Option<El> {
     )
 }
 
-fn follow_omarchy_rows(
+fn follow_kaizian_rows(
     ctx: PageCtx<'_>,
-    follows_omarchy: bool,
+    follows_kaizian: bool,
     menu_layer: &mut Vec<El>,
 ) -> [Option<El>; 2] {
     let toggle = switch_row(
         ctx,
         RowSpec::new(
-            "omarchy",
-            "Follow Omarchy",
-            "Use the active Omarchy Quattro theme and switch when the system theme changes.",
+            "kaizian",
+            "Follow Kaizian",
+            "Use the active Kaizian theme and switch when the system theme changes.",
         ),
-        follows_omarchy,
+        follows_kaizian,
         |app, on, tx| {
             theme_editor::discard_for_switch(app);
             shell::saved(app).clear_theme_preview();
-            let mode = if on { "omarchy" } else { "theme" };
+            let mode = if on { "kaizian" } else { "theme" };
             shell::saved(app).change(|s| s.mode = mode.to_owned());
             shell::follow_look_tx(app, tx);
         },
     );
     [
         toggle,
-        omarchy_variant_row(ctx, follows_omarchy, menu_layer),
+        kaizian_variant_row(ctx, follows_kaizian, menu_layer),
     ]
 }
 
-fn omarchy_variant_row(
+fn kaizian_variant_row(
     ctx: PageCtx<'_>,
-    follows_omarchy: bool,
+    follows_kaizian: bool,
     menu_layer: &mut Vec<El>,
 ) -> Option<El> {
     let app = ctx.app;
-    let slug = shell::themes(app).active_omarchy_slug();
-    let current = shell::preferences(app).omarchy_variant(slug);
+    let slug = shell::themes(app).active_kaizian_slug();
+    let current = shell::preferences(app).kaizian_variant(slug);
     let choices = [
-        ("Lighter", OmarchyVariant::Lighter),
-        ("Darker", OmarchyVariant::Darker),
-        ("Contrast", OmarchyVariant::Contrast),
+        ("Lighter", KaizianVariant::Lighter),
+        ("Darker", KaizianVariant::Darker),
+        ("Contrast", KaizianVariant::Contrast),
     ];
     let current_label = choices
         .iter()
@@ -218,15 +218,15 @@ fn omarchy_variant_row(
     let menu = choice_menu(
         ctx,
         ChoiceSpec {
-            id: "omarchy-variant",
-            title: "Omarchy variant",
+            id: "kaizian-variant",
+            title: "Kaizian variant",
             current: current_label,
-            disabled: !follows_omarchy,
+            disabled: !follows_kaizian,
             options: choices
                 .into_iter()
                 .map(|(label, variant)| {
                     ChoiceOption::new(tr(label), current == variant, move |app, tx| {
-                        apply_omarchy_variant(app, variant, tx);
+                        apply_kaizian_variant(app, variant, tx);
                     })
                 })
                 .collect(),
@@ -236,23 +236,23 @@ fn omarchy_variant_row(
     option_row(
         ctx,
         RowSpec::new(
-            "omarchy-variant",
-            "Omarchy variant",
+            "kaizian-variant",
+            "Kaizian variant",
             "Lighter or darker file columns, or stronger contrast. Keeps following your system theme.",
         )
         .indented()
-        .disabled(!follows_omarchy),
+        .disabled(!follows_kaizian),
         menu,
     )
 }
 
-fn apply_omarchy_variant(app: &mut App, variant: OmarchyVariant, tx: &mut Tx) {
-    let Some(active) = shell::themes(app).active_omarchy_slug().map(str::to_owned) else {
+fn apply_kaizian_variant(app: &mut App, variant: KaizianVariant, tx: &mut Tx) {
+    let Some(active) = shell::themes(app).active_kaizian_slug().map(str::to_owned) else {
         return;
     };
     let mut changed = false;
     shell::saved(app).mutate(|s| {
-        changed = s.set_omarchy_variant(&active, variant);
+        changed = s.set_kaizian_variant(&active, variant);
         changed
     });
     if changed {
@@ -263,12 +263,12 @@ fn apply_omarchy_variant(app: &mut App, variant: OmarchyVariant, tx: &mut Tx) {
 
 fn current_theme_row(
     ctx: PageCtx<'_>,
-    (follows_system, follows_omarchy): (bool, bool),
+    (follows_system, follows_kaizian): (bool, bool),
 ) -> Option<El> {
     let app = ctx.app;
     let resolved = shell::themes(app).resolved_theme(shell::preferences(app));
-    let desc = if follows_omarchy {
-        "Managed by Omarchy. Turn off Follow Omarchy to pick a theme manually."
+    let desc = if follows_kaizian {
+        "Managed by Kaizian. Turn off Follow Kaizian to pick a theme manually."
     } else if follows_system {
         "Following the system light/dark mode. Choose a theme family from the library below."
     } else {
@@ -297,13 +297,13 @@ fn theme_library_section(ctx: PageCtx<'_>, menu_layer: &mut Vec<El>) -> Option<E
     }
     let prefs = shell::preferences(app);
     let themes = shell::themes(app);
-    let follows_omarchy = themes.omarchy_available() && prefs.mode == "omarchy";
+    let follows_kaizian = themes.kaizian_available() && prefs.mode == "kaizian";
     let effective_id = themes.resolved_theme(prefs).id;
     let query = search_fold(app.settings_dialog.theme_query.text.trim());
     let filter = app.settings_dialog.theme_filter;
 
     let look = &app.look;
-    let cards = build_catalog_cards(app, (filter, &query), (&effective_id, follows_omarchy));
+    let cards = build_catalog_cards(app, (filter, &query), (&effective_id, follows_kaizian));
     let radius = look.round(10.0);
     let catalog = col()
         .w_full()
@@ -314,8 +314,8 @@ fn theme_library_section(ctx: PageCtx<'_>, menu_layer: &mut Vec<El>) -> Option<E
         .border(1.0, panel_border(look))
         .border_layout()
         .child(theme_catalog_scroller(app, cards))
-        .child(theme_editor::library_footer(ctx, follows_omarchy))
-        .children(theme_editor::editor(ctx, follows_omarchy, menu_layer));
+        .child(theme_editor::library_footer(ctx, follows_kaizian))
+        .children(theme_editor::editor(ctx, follows_kaizian, menu_layer));
     let top = if ctx.layout.compact_content {
         24.0
     } else {
@@ -327,7 +327,7 @@ fn theme_library_section(ctx: PageCtx<'_>, menu_layer: &mut Vec<El>) -> Option<E
         .gap(10.0)
         .child(library_toolbar(ctx))
         .child(catalog);
-    if follows_omarchy {
+    if follows_kaizian {
         section = section.inert().layer_opacity(0.45);
     }
     ctx.search.row(app, look, "themes", section)
@@ -336,7 +336,7 @@ fn theme_library_section(ctx: PageCtx<'_>, menu_layer: &mut Vec<El>) -> Option<E
 fn build_catalog_cards(
     app: &App,
     (filter, query): (ThemeFilter, &str),
-    (effective_id, follows_omarchy): (&str, bool),
+    (effective_id, follows_kaizian): (&str, bool),
 ) -> Vec<El> {
     let look = &app.look;
     let divider = look
@@ -359,8 +359,8 @@ fn build_catalog_cards(
             divider,
         );
         for theme in custom {
-            let selected = !follows_omarchy && theme.id == effective_id;
-            let row_el = custom_theme_row(app, theme, (selected, follows_omarchy));
+            let selected = !follows_kaizian && theme.id == effective_id;
+            let row_el = custom_theme_row(app, theme, (selected, follows_kaizian));
             push_catalog_row(&mut rows, row_el, divider);
         }
         if !bundled.is_empty() {
@@ -372,7 +372,7 @@ fn build_catalog_cards(
         }
     }
     for theme in bundled {
-        let selected = !follows_omarchy && theme.id == effective_id;
+        let selected = !follows_kaizian && theme.id == effective_id;
         push_catalog_row(
             &mut rows,
             theme_card(
@@ -380,7 +380,7 @@ fn build_catalog_cards(
                 theme,
                 ThemeCardState {
                     selected,
-                    disabled: follows_omarchy,
+                    disabled: follows_kaizian,
                     paint_selected_fill: true,
                 },
             ),

@@ -712,8 +712,8 @@ Key runtime behaviors in `--rune` mode:
   `classic-dark`/`classic-light` for unpaired themes) without modifying
   `settings.toml`'s `mode`. When `./scripts/rune-tool.sh` sees `--pref theme=...`
   or a non-`system` `--pref mode=...` (for example `--pref theme=nord` or
-  `--pref mode=theme` / `--pref mode=omarchy`; valid `mode` values are
-  `"theme"`, `"system"`, and `"omarchy"`), it sets `STRATA_RUNE_PINNED_THEME=1`
+  `--pref mode=theme` / `--pref mode=kaizian`; valid `mode` values are
+  `"theme"`, `"system"`, and `"kaizian"`), it sets `STRATA_RUNE_PINNED_THEME=1`
   so the pinned preference takes precedence over `--theme`.
 
 ## Compositor, D-Bus, and windowed tests (`mise run test-platform`)

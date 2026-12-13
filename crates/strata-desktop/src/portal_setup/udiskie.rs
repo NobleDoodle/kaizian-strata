@@ -182,7 +182,7 @@ pub fn status() -> Result<UdiskieStatus, String> {
     status_at(
         &SetupContext::from_environment()?,
         &executable,
-        super::omarchy_is_present(),
+        super::kaizian_is_present(),
         glib::find_program_in_path("udiskie").is_some(),
     )
 }
@@ -549,7 +549,7 @@ fn remove_empty_directory(directory: &Path) {
 fn status_at(
     context: &SetupContext,
     executable: &Path,
-    omarchy_present: bool,
+    kaizian_present: bool,
     udiskie_on_path: bool,
 ) -> Result<UdiskieStatus, String> {
     let executable = fs::canonicalize(executable).unwrap_or_else(|_| executable.to_path_buf());
@@ -577,7 +577,7 @@ fn status_at(
             .as_ref()
             .is_some_and(|root| event_hook_is_managed(root, &executable));
     Ok(UdiskieStatus {
-        available: omarchy_present && udiskie_on_path,
+        available: kaizian_present && udiskie_on_path,
         configured,
         has_installation,
     })

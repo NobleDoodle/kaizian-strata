@@ -2036,7 +2036,7 @@ Measured in the lab over loopback, with the server stopped:
 
 A folder's change monitor is created once the folder's load has answered, never on a stalled lane.
 One serial worker creates and cancels every monitor, through the lanes: those of open folders, the
-Trash, Strata's settings files, custom themes and the Omarchy theme folders. GLib's inotify backend
+Trash, Strata's settings files, custom themes and the Kaizian theme folders. GLib's inotify backend
 creates, cancels and delivers every monitor in a process under one lock, and creating a monitor
 walks its path, which blocks on a dead mount like any lookup. So while a creation is stuck on a
 mount that stopped answering, monitors on every folder deliver nothing, and later creations and

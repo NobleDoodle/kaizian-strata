@@ -435,17 +435,17 @@ fn run_preview_symlinks_and_overrides() {
 }
 
 #[test]
-fn multi_window_preview_ownership_mode_switches_and_omarchy_precedence() {
+fn multi_window_preview_ownership_mode_switches_and_kaizian_precedence() {
     let path =
-        format!("{MODULE}::multi_window_preview_ownership_mode_switches_and_omarchy_precedence");
+        format!("{MODULE}::multi_window_preview_ownership_mode_switches_and_kaizian_precedence");
     in_own_process(&path, &[], run_preview_ownership);
 }
 fn run_preview_ownership() {
-    let omarchy = crate::launch::home_directory().join(".local/state/omarchy/current");
-    fs::create_dir_all(omarchy.join("theme")).unwrap();
-    fs::write(omarchy.join("theme.name"), "test-omarchy\n").unwrap();
+    let kaizian = crate::launch::home_directory().join(".local/state/kaizian/current");
+    fs::create_dir_all(kaizian.join("theme")).unwrap();
+    fs::write(kaizian.join("theme.name"), "test-kaizian\n").unwrap();
     fs::write(
-        omarchy.join("theme/colors.toml"),
+        kaizian.join("theme/colors.toml"),
         "background = \"#0b1020\"\nforeground = \"#eef4ff\"\naccent = \"#44dd88\"\n",
     )
     .unwrap();
@@ -490,7 +490,7 @@ fn run_preview_ownership() {
             first.runtime().update(open_create);
             set_color(&mut first, ColorField::Accent, Srgba::rgb(0xde, 0x11, 0x99));
             wait(&mut second, |h| shell::saved_previewing(h.app()));
-            click(&mut second, "settings-switch-omarchy");
+            click(&mut second, "settings-switch-kaizian");
             let om_acc = Rgba8::rgb(0x44, 0xdd, 0x88).color();
             wait(&mut first, |h| {
                 !shell::saved_previewing(h.app()) && accent(h) == om_acc

@@ -1,0 +1,41 @@
+#!/bin/bash
+# Kaizian's release tarball, built in a Debian 13 container against Debian's own libraries:
+#   podman run --rm -v "$PWD":/src:ro -v "$PWD/dist":/out docker.io/library/debian:13 /src/packaging/kaizian-release
+# Built as upstream's release workflow builds it, with STRATA_UPDATER=disabled (Kaizian installs and
+# updates Strata as a Debian package), and laid out as upstream's release tarball, the layout
+# Kaizian's pkg/install/strata.sh reads. Writes kaizian-strata-<version>-x86_64-linux-gnu.tar.gz
+# and its .sha256 to /out.
+set -euo pipefail
+src=${1:-/src} out=${2:-/out}
+rust=1.99.1   # upstream's RELEASE_RUST_VERSION for this release
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -o Acquire::Retries=3 >/dev/null
+apt-get install -y --no-install-recommends -o Acquire::Retries=3 \
+    build-essential ca-certificates curl git pkg-config binutils \
+    libcairo2-dev libfontconfig1-dev libgdk-pixbuf-2.0-dev libglib2.0-dev libpango1.0-dev \
+    libpoppler-glib-dev libxkbcommon-dev libwayland-dev libvulkan-dev libpulse-dev >/dev/null
+curl -fsSL --proto '=https' --tlsv1.2 https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain "$rust" >/dev/null
+export PATH=$HOME/.cargo/bin:$PATH
+work=$(mktemp -d)
+cp -a "$src/." "$work/strata"
+cd "$work/strata"
+git config --global --add safe.directory "$work/strata"
+tag=${KAIZIAN_TAG:-$(git describe --tags --exact-match 2>/dev/null || echo dev)}
+version=$(sed -n '/^\[package\]/,/^\[/s/^version = "\(.*\)"/\1/p' Cargo.toml)
+STRATA_UPDATER=disabled STRATA_BUILD_KIND=stable STRATA_RELEASE_TAG="v$version" \
+    STRATA_BUILD_COMMIT=$(git rev-parse HEAD) cargo build --release --locked
+if strings "${CARGO_TARGET_DIR:-target}"/release/strata | grep -qF "usage: strata --qa"; then echo "built with the qa feature" >&2; exit 1; fi
+package=kaizian-strata-${tag#v}-x86_64-linux-gnu
+d=$work/dist/$package
+mkdir -p "$d/portal" "$d/docs"
+install -m 0755 "${CARGO_TARGET_DIR:-target}"/release/strata "$d/strata"
+strip --strip-unneeded "$d/strata"
+git rev-parse HEAD > "$d/SOURCE_COMMIT"
+cp README.md LICENSE THIRD_PARTY_LICENSES.md data/licenses/UnRAR.txt "$d/"
+cp docs/portal-file-chooser.md "$d/docs/"
+cp data/portal/* "$d/portal/"
+install -m 0644 data/io.github.lgse.Strata.desktop data/io.github.lgse.Strata.FileManager1.service \
+    data/icons/scalable/apps/io.github.lgse.Strata.svg "$d/"
+tar --sort=name --owner=0 --group=0 --numeric-owner --mtime="@$(git log -1 --format=%ct)" \
+    -C "$work/dist" -cf - "$package" | gzip -n > "$out/$package.tar.gz"
+(cd "$out" && sha256sum "$package.tar.gz" > "$package.tar.gz.sha256" && cat "$package.tar.gz.sha256")

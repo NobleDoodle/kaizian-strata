@@ -7,7 +7,7 @@ use crate::{
     services::{Channel, InstallSource, ManagedInstall, SearchLimits},
 };
 
-use super::{MAX_ICONS_THUMBNAIL_SIZE, MIN_ICONS_THUMBNAIL_SIZE, OmarchyVariant, Preferences};
+use super::{MAX_ICONS_THUMBNAIL_SIZE, MIN_ICONS_THUMBNAIL_SIZE, KaizianVariant, Preferences};
 
 /// The keys another Strata process can change that this process adopts as defaults.
 pub const ADOPTED_DEFAULT_KEYS: [&str; 5] = [
@@ -21,7 +21,7 @@ pub const ADOPTED_DEFAULT_KEYS: [&str; 5] = [
 /// Session state needed to repair loaded theme and mode choices at startup.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ThemeAvailability {
-    pub omarchy: bool,
+    pub kaizian: bool,
     pub settings_file_exists: bool,
 }
 
@@ -38,43 +38,43 @@ impl Preferences {
             // Preserve saved "system" even when no appearance source reports a preference,
             // so a missing GNOME schema or absent portal never rewrites settings.toml.
             "theme" | "system" => true,
-            "omarchy" => available.omarchy,
+            "kaizian" => available.kaizian,
             _ => false,
         };
         if !mode_available {
             self.mode = "theme".to_owned();
-        } else if !available.settings_file_exists && available.omarchy {
-            self.mode = "omarchy".to_owned();
+        } else if !available.settings_file_exists && available.kaizian {
+            self.mode = "kaizian".to_owned();
         }
     }
 
     /// The variant remembered for `active_theme`, or the shipped default.
-    pub fn omarchy_variant(&self, active_theme: Option<&str>) -> OmarchyVariant {
+    pub fn kaizian_variant(&self, active_theme: Option<&str>) -> KaizianVariant {
         active_theme
-            .and_then(|theme| self.omarchy_variants.get(theme).copied())
+            .and_then(|theme| self.kaizian_variants.get(theme).copied())
             .unwrap_or_default()
     }
 
-    pub fn set_omarchy_variant(&mut self, active_theme: &str, variant: OmarchyVariant) -> bool {
-        if self.omarchy_variant(Some(active_theme)) == variant {
+    pub fn set_kaizian_variant(&mut self, active_theme: &str, variant: KaizianVariant) -> bool {
+        if self.kaizian_variant(Some(active_theme)) == variant {
             return false;
         }
-        if variant == OmarchyVariant::default() {
-            self.omarchy_variants.remove(active_theme);
+        if variant == KaizianVariant::default() {
+            self.kaizian_variants.remove(active_theme);
         } else {
-            self.omarchy_variants
+            self.kaizian_variants
                 .insert(active_theme.to_owned(), variant);
         }
         true
     }
 
-    pub fn migrate_active_omarchy_theme(&mut self, theme: &str) -> String {
+    pub fn migrate_active_kaizian_theme(&mut self, theme: &str) -> String {
         let theme = theme.trim().to_owned();
         // Older versions always saved "original", so only a contrast choice was deliberate.
-        if let Some(legacy) = self.legacy_omarchy_variant.take()
-            && legacy == OmarchyVariant::Contrast
+        if let Some(legacy) = self.legacy_kaizian_variant.take()
+            && legacy == KaizianVariant::Contrast
         {
-            self.omarchy_variants.entry(theme.clone()).or_insert(legacy);
+            self.kaizian_variants.entry(theme.clone()).or_insert(legacy);
         }
         theme
     }

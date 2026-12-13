@@ -27,11 +27,11 @@ fn map(src: &str, v: Variant) -> Colors {
 }
 
 #[test]
-fn omarchy_variants_fallbacks_syntax_and_contrast_floors() {
+fn kaizian_variants_fallbacks_syntax_and_contrast_floors() {
     let t = theme(" tokyo-night\n", QUATTRO, Variant::Lighter).unwrap();
     assert_eq!(
         (t.id.as_str(), t.name.as_str(), t.source),
-        ("tokyo-night", "Tokyo Night", Source::Omarchy)
+        ("tokyo-night", "Tokyo Night", Source::Kaizian)
     );
     let c = t.colors;
     assert_eq!(

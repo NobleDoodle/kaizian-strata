@@ -114,7 +114,7 @@ pub enum InterfaceRenderer {
 
 #[derive(Clone, Copy, Debug, Default, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
-pub enum OmarchyVariant {
+pub enum KaizianVariant {
     #[serde(alias = "original")]
     Lighter,
     #[default]
@@ -144,11 +144,11 @@ pub enum UnitSystem {
 pub struct Preferences {
     pub mode: String,
     pub theme: String,
-    /// Pre-per-theme global choice, migrated to the active Omarchy theme.
-    #[serde(default, rename = "omarchy_variant", skip_serializing)]
-    pub legacy_omarchy_variant: Option<OmarchyVariant>,
+    /// Pre-per-theme global choice, migrated to the active Kaizian theme.
+    #[serde(default, rename = "kaizian_variant", skip_serializing)]
+    pub legacy_kaizian_variant: Option<KaizianVariant>,
     #[serde(default, skip_serializing_if = "HashMap::is_empty")]
-    pub omarchy_variants: HashMap<String, OmarchyVariant>,
+    pub kaizian_variants: HashMap<String, KaizianVariant>,
     #[serde(default)]
     pub folder_peeking: bool,
     #[serde(default = "default_enabled")]

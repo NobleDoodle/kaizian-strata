@@ -80,7 +80,7 @@ SETTINGS_PLACES = (
     ("config", "strata"), ("state", "strata"), ("cache", "strata"), ("data", "strata"),
     ("cache", "thumbnails"), ("config", "gtk-3.0/bookmarks"), ("config", "xdg-desktop-portal"),
     ("data", "xdg-desktop-portal"), ("data", "dbus-1/services"),
-    ("home", ".local/state/omarchy"), ("home", ".config/omarchy"), ("runtime", "strata"),
+    ("home", ".local/state/kaizian"), ("home", ".config/kaizian"), ("runtime", "strata"),
     ("install", ""),
 )
 TOOLKIT_PLACES = (

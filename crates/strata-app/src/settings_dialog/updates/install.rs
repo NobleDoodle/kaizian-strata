@@ -17,7 +17,7 @@ use super::{UpdatePhase, UpdatesState};
 use crate::{
     App,
     settings_dialog::install_command,
-    terminal::{Emulator, no_terminal_message, omarchy_presentation_command},
+    terminal::{Emulator, no_terminal_message, kaizian_presentation_command},
 };
 
 pub(super) const FINALIZING_STATUS: &str = "Finalizing update…";
@@ -174,7 +174,7 @@ pub(super) fn spawn_managed_update_for(
 
     match method {
         UpdateMethod::Aur => launch_aur_update(app, on_done),
-        UpdateMethod::Omarchy => launch_omarchy_update(app, on_done),
+        UpdateMethod::Kaizian => launch_kaizian_update(app, on_done),
         UpdateMethod::InPlace | UpdateMethod::Pacman => {}
     }
 }
@@ -241,29 +241,29 @@ fn launch_aur_update(
     let _ = on_done(app, result);
 }
 
-pub(super) fn spawn_omarchy_update_process(
+pub(super) fn spawn_kaizian_update_process(
     path_var: Option<&OsStr>,
     terminal_var: Option<&OsStr>,
     preferred: Option<&OsStr>,
 ) -> Result<Child, String> {
-    if let Some(mut command) = omarchy_presentation_command(path_var, "omarchy-update") {
+    if let Some(mut command) = kaizian_presentation_command(path_var, "kaizian-update") {
         match command.spawn() {
             Ok(child) => return Ok(child),
             Err(error) => tracing::warn!(
                 %error,
-                "Omarchy presentation launcher failed to start; falling back to a plain terminal"
+                "Kaizian presentation launcher failed to start; falling back to a plain terminal"
             ),
         }
     }
     let terminal = Emulator::resolve_with(path_var, terminal_var, preferred)
         .ok_or_else(no_terminal_message)?;
     terminal
-        .exec_command(&["omarchy", "update"])
+        .exec_command(&["kaizian", "update"])
         .spawn()
         .map_err(|error| terminal.launch_failure(&error))
 }
 
-fn launch_omarchy_update(
+fn launch_kaizian_update(
     app: &mut App,
     on_done: impl FnOnce(&mut App, Result<String, String>) -> bool + 'static,
 ) {
@@ -272,7 +272,7 @@ fn launch_omarchy_update(
     install_command::spawn_reaped(
         weak,
         move || {
-            spawn_omarchy_update_process(
+            spawn_kaizian_update_process(
                 std::env::var_os("PATH").as_deref(),
                 std::env::var_os("TERMINAL").as_deref(),
                 preferred.as_deref(),
@@ -280,9 +280,9 @@ fn launch_omarchy_update(
         },
         move |app, outcome| {
             let result = match outcome {
-                Ok(()) => Ok(tr("Omarchy Update opened in your terminal.")),
+                Ok(()) => Ok(tr("Kaizian Update opened in your terminal.")),
                 Err(error) => Err(rust_i18n::t!(
-                    "Couldn't open Omarchy Update: %{error}",
+                    "Couldn't open Kaizian Update: %{error}",
                     error = error
                 )
                 .into_owned()),

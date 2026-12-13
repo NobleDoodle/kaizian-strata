@@ -6,9 +6,8 @@
 
 **Navigate every layer.** A fast, keyboard-first file manager for modern Linux desktops.
 
-[![CI](https://github.com/lgse/strata/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lgse/strata/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/lgse/strata?display_name=tag&sort=semver)](https://github.com/lgse/strata/releases/latest)
-[![License: MIT](https://img.shields.io/github/license/lgse/strata)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/NobleDoodle/kaizian-strata?display_name=tag&sort=semver)](https://github.com/NobleDoodle/kaizian-strata/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/NobleDoodle/kaizian-strata)](LICENSE)
 [![Linux](https://img.shields.io/badge/platform-Linux-FCC624?logo=linux&logoColor=black)](#technical-specifications)
 
 <picture>
@@ -20,25 +19,20 @@
 
 </div>
 
-Strata combines spatial Miller-column navigation with familiar Icons and List views, instant fuzzy filename search, rich previews, and native Linux desktop integration. Built on [Rune](https://github.com/anomalyco/rune) — a GPU-accelerated Rust UI toolkit — it is designed for Omarchy and Wayland desktops and also runs on X11.
+Strata combines spatial Miller-column navigation with familiar Icons and List views, instant fuzzy filename search, rich previews, and native Linux desktop integration. Built on [Rune](https://github.com/anomalyco/rune) — a GPU-accelerated Rust UI toolkit — it is designed for Kaizian and Wayland desktops and also runs on X11.
 
 ## Contents
 
 - [Features](#features)
 - [Installation](#installation)
-  - [Fedora](#fedora)
-  - [Nix and NixOS](#nix-and-nixos)
-  - [Interactive installation](#interactive-installation)
-  - [AI-assisted installation](#ai-assisted-installation)
-  - [Manual installation](#manual-installation)
 - [Usage and desktop integration](#usage-and-desktop-integration)
   - [Desktop entry](#desktop-entry)
-  - [Make Strata the Omarchy file manager](#make-strata-the-omarchy-file-manager)
-  - [Unlock encrypted volumes on Omarchy](#unlock-encrypted-volumes-on-omarchy)
+  - [Make Strata the Kaizian file manager](#make-strata-the-kaizian-file-manager)
+  - [Unlock encrypted volumes on Kaizian](#unlock-encrypted-volumes-on-kaizian)
   - [Network shares](#network-shares)
 - [Custom actions and script authoring](#custom-actions-and-script-authoring)
 - [Theming](#theming)
-  - [Follow Omarchy Quattro](#follow-omarchy-quattro)
+  - [Follow Kaizian](#follow-kaizian)
   - [Bundled themes](#bundled-themes)
   - [Custom themes](#custom-themes)
 - [Release channels](#release-channels)
@@ -60,345 +54,36 @@ Strata combines spatial Miller-column navigation with familiar Icons and List vi
 - **Everyday file operations:** create folders, rename, cut, copy, paste, trash, permanent delete, sorting, hidden files, pins, and history. [Drop images, selected text, and web links](docs/content-drops.md) from a browser into a folder to save them as files; a dropped link is saved as a link file and never fetched.
 - **Remote locations:** browse GIO/GVfs locations such as authenticated SMB shares and SFTP servers from the location field, with explicit host-key decisions.
 - **Administrator access:** open a local folder you can't read, such as a root-owned backup folder, after the system's polkit password prompt. See [Administrator access](docs/administrator-access.md).
-- **Adaptive appearance:** compact or airy density, 95 bundled themes, custom themes, live Omarchy Quattro theme following, and live variable surface transparency with frosted glass (Wayland `ext_background_effect_v1` / KWin compositor blur and GPU backdrop blur).
+- **Adaptive appearance:** compact or airy density, 95 bundled themes, custom themes, live Kaizian theme following, and live variable surface transparency with frosted glass (Wayland `ext_background_effect_v1` / KWin compositor blur and GPU backdrop blur).
 - **Updates in the app:** automatic update checks (on by default; turn them off in **Settings → Updates**), release notes, verified downloads, and in-place installation for release binaries.
 - **Custom actions:** add your own scripts to the file and folder context menus, with a manager in **Settings → Actions** and background progress in the Jobs dashboard. See [Custom actions](docs/custom-actions.md).
 - **Integrations:** opt-in providers maintained in the repository's [`integrations/`](integrations/README.md) catalog, installed, updated and removed from **Settings → Integrations**; they plug services and devices into the context menu and the **Send to…** menu. See [External file providers](docs/file-providers.md).
 - **System file chooser:** opt in through **Settings → General → Desktop integration → System file manager**, the installer, or `strata --install-portal`; see [portal setup](docs/portal-file-chooser.md).
-- **Encrypted-volume unlock:** opt in through the installer, **Settings → General → Desktop integration** on Omarchy, or `strata --install-udiskie-unlock`; restore with `strata --uninstall-udiskie-unlock` (Settings **Restore default** on Omarchy only).
+- **Encrypted-volume unlock:** opt in through the installer, **Settings → General → Desktop integration** on Kaizian, or `strata --install-udiskie-unlock`; restore with `strata --uninstall-udiskie-unlock` (Settings **Restore default** on Kaizian only).
 
 ## Installation
 
-Arch Linux and Omarchy are the primary supported environments. Current binaries require **glibc 2.39 or newer** and the runtime libraries listed below.
+This is **Kaizian's fork of [lgse/strata](https://github.com/lgse/strata)** (MIT), by LGSE Ltd., with
+its full history. It follows Kaizian's theme (`~/.local/state/kaizian/current`), detects Kaizian
+instead of upstream's desktop, and is built without the in-app updater, because Kaizian installs
+and updates it as a Debian package. All credit for Strata goes to its authors; report bugs in Strata
+itself upstream, and Kaizian-specific ones here.
 
-### Fedora
-
-Fedora on `x86_64` or `aarch64` can install Strata from COPR, which builds it from source. Updates arrive with ordinary system updates:
-
-```bash
-sudo dnf copr enable @lgse/strata
-sudo dnf install strata
-```
-
-For alpha, beta, and release-candidate builds as well as stable releases, enable `@lgse/strata-preview` instead. Enable only one of the two.
-
-The COPR package cannot open RAR archives, because COPR accepts only software under licenses Fedora allows, and it has no in-app updater. Codec-dependent previews use whichever FFmpeg is installed: Fedora's `ffmpeg-free`, or `ffmpeg` from RPM Fusion for more formats.
-
-### Nix and NixOS
-
-Build from source with Nix on `x86_64-linux` or `aarch64-linux`:
+On Kaizian:
 
 ```bash
-nix run github:lgse/strata
-nix profile add github:lgse/strata
+kaizian pkg add strata                # the kaizian-strata package
+kaizian default files strata          # optional: folders, "Show in folder", file dialogs, Super+Shift+F
 ```
 
-For NixOS or Home Manager, add a flake input:
-
-```nix
-inputs.strata.url = "github:lgse/strata";
-```
-
-```nix
-{ inputs, pkgs, ... }:
-{
-  # Home Manager; use environment.systemPackages instead for NixOS.
-  home.packages = [ inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default ];
-}
-```
-
-Pass `inputs` through `extraSpecialArgs` (Home Manager) or `specialArgs` (NixOS).
-Update the flake input and rebuild to upgrade. On NixOS, enable `services.gvfs.enable`
-for network shares and `services.udisks2.enable` for disk management.
-
-Non-free UnRAR support is omitted by default. Enable it from a package set that
-allows unfree software, such as one with `nixpkgs.config.allowUnfree = true;`:
-
-```nix
-pkgs.callPackage "${inputs.strata}/package.nix" { rarSupport = true; }
-```
-
-The Nix package builds with `STRATA_INTEGRATIONS=package`, so the desktop
-integrations that other installations set up from Settings or the command line
-(the file chooser portal, the FileManager1 service, and the udiskie unlock hook)
-come from your Nix configuration instead. Settings → General describes them as
-provided by the package, and `--install-portal`, `--uninstall-portal`,
-`--dismiss-portal-prompt`, `--install-udiskie-unlock`, and
-`--uninstall-udiskie-unlock` refuse. Those runtime installers would record the
-store path of the current build, which the next update or garbage collection
-invalidates; the derivations below follow the package through updates, rollbacks,
-and garbage collection.
-
-The package exposes `fileChooserPortal` (the `strata.portal` file and its D-Bus
-service) and `fileManagerService` (the `org.freedesktop.FileManager1` service).
-On NixOS:
-
-```nix
-{ inputs, pkgs, ... }:
-let
-  strata = inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default;
-in
-{
-  environment.systemPackages = [ strata ];
-  xdg.portal.enable = true;
-  xdg.portal.extraPortals = [ strata.fileChooserPortal ];
-  xdg.portal.config.common."org.freedesktop.impl.portal.FileChooser" = [ "strata" "gtk" ];
-  services.dbus.packages = [ strata.fileManagerService ];
-}
-```
-
-Replace `gtk` with the chooser backend your desktop already uses, and keep
-Strata's FileManager1 service out of `services.dbus.packages` on a system whose
-desktop ships its own provider for that bus name unless Strata should answer
-"Open file location" everywhere. Home Manager has the same `xdg.portal` options;
-set `xdg.mimeApps.defaultApplications."inode/directory" = "io.github.lgse.Strata.desktop";`
-to make Strata the folder handler, and configure the udiskie unlock hook through
-`services.udiskie.settings`:
-
-```nix
-services.udiskie.settings = {
-  program_options = {
-    event_hook = [ (lib.getExe strata) "--udiskie-hook" "{event}" "{id_usage}" "{device_file}" "{id_uuid}" ];
-    password_prompt = false;
-  };
-  device_config = [ { is_luks = true; automount = false; } ];
-};
-```
-
-### Interactive installation
-
-The interactive installer detects the Linux architecture, glibc version, Arch
-Linux, and Omarchy 3 or 4. The recommended installation gives you the full
-experience: Strata with every integration your system supports, which means the
-application launcher, folder handling and "Open file location", the system file
-chooser, SMB and image/RAW support on Arch, the file-manager shortcuts on Omarchy
-3 or 4 (a backup of the previous bindings is kept), and encrypted-volume unlock
-when `udiskie` is installed. Choose **Customize installation** to deselect any of
-them. Only options supported by your system are offered:
+`kaizian default files nautilus` switches back; `kaizian pkg drop strata` removes it. Kaizian's
+installer fetches this fork's release tarball for the pinned tag and checks it against the SHA-256
+Kaizian pins; [`packaging/kaizian-release`](packaging/kaizian-release) builds that tarball in a
+Debian 13 container:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/lgse/strata/main/install.sh | bash
+podman run --rm -v "$PWD":/src:ro -v "$PWD/dist":/out docker.io/library/debian:13 /src/packaging/kaizian-release
 ```
-
-Use the arrow keys and Enter to choose a setup; Space toggles custom options.
-Small or basic terminals use numbered choices instead. The original block-art logo
-uses its Tokyo Night pale-blue, blue, and violet brand colors; other colors follow
-your terminal palette. `NO_COLOR=1` disables colors. A continuous dithered progress
-bar shows actual transfer percentages, with a spinner when the total is unknown.
-Selected packages share one package-manager transaction, with its normal
-confirmation. Pass `--verbose` for detailed download and verification output;
-failures always show diagnostics.
-Integration results always remain visible, including service-restart notices.
-Detailed logs are retained for failures, warnings, and integration notices; package
-operations are logged without recording terminal password input.
-
-The installer shows every privileged package operation before asking to run it.
-Before extracting anything, it downloads the release's
-[signed update manifest](docs/signed-updates.md), verifies its Ed25519 signature
-with `openssl` against the release key pinned in the script (the same key the
-in-app updater trusts), and checks the archive's size and SHA-256 against the
-signed values. It needs no GitHub CLI or account, and it stops instead of falling
-back to a checksum when a release is unsigned or verification fails. The binary
-is installed per-user at `~/.local/bin/strata`.
-
-Every release also publishes `install.sh` and `install.sh.sha256` as attested
-release assets. To run the installer that shipped with the latest release instead
-of the copy on `main`:
-
-```bash
-curl -fsSLO https://github.com/lgse/strata/releases/latest/download/install.sh
-curl -fsSLO https://github.com/lgse/strata/releases/latest/download/install.sh.sha256
-sha256sum --check install.sh.sha256 && bash install.sh
-```
-
-With GitHub CLI, `gh attestation verify install.sh --repo lgse/strata` confirms
-the script was built by the release workflow.
-
-For an unattended Arch or Omarchy installation, pass `--non-interactive`. This
-installs the dependencies, the binary, and every integration the system supports
-without prompting. Decline individual integrations with `--without-*` flags:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/lgse/strata/main/install.sh \
-  | bash -s -- --non-interactive \
-      --without-smb \
-      --without-file-chooser
-```
-
-Each `--with-*` or `--without-*` flag implies `--non-interactive`. A `--with-*`
-flag requires its integration and fails before installing anything when the
-system or the release cannot provide it, whereas a default is skipped with a
-warning. `--with-omarchy-keybinds` is accepted only on Omarchy 3 or 4, and
-`--with-udiskie-unlock` only when `udiskie` is already on `PATH` on an Arch-based
-system. Folder association implies the desktop entry and "Open file location", so
-`--without-desktop-entry` and `--without-file-manager` also drop it. File chooser
-replacement is separate from folder handling: `--without-file-chooser` keeps your
-current chooser and dismisses the one-time in-app offer.
-The installer never installs the `udiskie` package. Restore encrypted-volume
-unlock on Arch with `strata --uninstall-udiskie-unlock`, not Settings.
-
-Non-interactive package installation requires passwordless sudo or cached credentials. Run `./install.sh --help` for the full option list.
-
-Phone backends are not installed by the script. For optional iPhone/iPad or Android
-access, follow [Connecting phones](#connecting-phones) after installation.
-
-### AI-assisted installation
-
-Use this option to have a coding agent install and verify the latest release archive.
-
-Give this prompt to a coding agent with terminal access:
-
-```text
-Install the latest stable Strata release from https://github.com/lgse/strata safely.
-
-Before changing anything:
-1. Confirm this is a glibc-based Linux system with a graphical Wayland or X11 environment.
-2. Detect whether the machine is x86_64 or aarch64 and select only the matching
-   *-unknown-linux-gnu archive from the canonical lgse/strata GitHub release.
-3. Show me the runtime packages you need and ask before using sudo or changing
-   my default file-manager association.
-
-Then:
-- Install the required Poppler GLib, Fontconfig, GDK Pixbuf, Bubblewrap, FFmpeg,
-  and desktop-integration (GVfs) runtime dependencies using the system package
-  manager. Add gvfs-smb only if I want SMB support.
-- Ask whether I want phone access. On Arch/Omarchy, add gvfs-afc and usbmuxd for
-  iPhone/iPad app documents, gvfs-gphoto2 for camera/PTP photo access, or gvfs-mtp
-  for Android file transfers, only if requested. Other distributions need their
-  equivalent GVfs backends.
-- Download the archive, strata-update-manifest.json, and
-  strata-update-manifest.signatures.json from the latest GitHub release.
-- Verify the manifest's Ed25519 signature with `openssl pkeyutl -verify -rawin`
-  against a public key from data/update-keys.json in the repository, over the
-  bytes `strata-update-manifest-v1`, one NUL byte, and the exact manifest file.
-  Then check the archive's size and SHA-256 against the signed entry for this
-  architecture. Stop if any check fails; never install an unsigned or mismatched
-  archive, and do not fall back to the .sha256 file.
-- Extract it and install `strata` to ~/.local/bin/strata without overwriting an
-  unrelated file. Ensure ~/.local/bin is on PATH.
-- Ask whether I want a per-user desktop entry and inode/directory association;
-  if yes, install the archive's io.github.lgse.Strata.desktop and io.github.lgse.Strata.svg
-  under ~/.local/share, pointing Exec at the installed binary, then refresh the
-  desktop database and icon cache.
-- Separately ask whether Strata should handle "Open file location" requests. If
-  yes, verify no other per-user service provides org.freedesktop.FileManager1,
-  then install the archive's io.github.lgse.Strata.FileManager1.service under
-  ~/.local/share/dbus-1/services with Exec pointing at the installed binary.
-- Ask before editing udiskie config to use Strata for encrypted-volume unlock.
-  Do not install the udiskie package. Do not send Arch users to Settings for
-  this row; restore on Arch with `strata --uninstall-udiskie-unlock`.
-- Launch `strata`, report its installed version/source release, and verify the
-  desktop association if one was requested. Do not weaken the preview sandbox.
-```
-
-### Manual installation
-
-Install the release archive directly if you prefer to perform each step yourself.
-
-#### 1. Check the architecture and install dependencies
-
-```bash
-case "$(uname -m)" in
-  x86_64)  target=x86_64-unknown-linux-gnu ;;
-  aarch64) target=aarch64-unknown-linux-gnu ;;
-  *) echo "Strata has no prebuilt release for $(uname -m)" >&2; exit 1 ;;
-esac
-printf 'Use the %s release archive.\n' "$target"
-getconf GNU_LIBC_VERSION   # must report glibc 2.39 or newer
-```
-
-On Arch Linux or Omarchy:
-
-```bash
-sudo pacman -S --needed bubblewrap cairo ffmpeg ffmpegthumbnailer fontconfig \
-  gdk-pixbuf2 glib2 gvfs libpulse libxkbcommon pango poppler-glib \
-  vulkan-icd-loader wayland
-# On an X11 session:
-sudo pacman -S --needed libx11 libxcursor libxi libxkbcommon-x11
-# Optional SMB, AppImage icon, and broader camera RAW support:
-sudo pacman -S --needed gvfs-smb imagemagick libraw dcraw squashfs-tools
-```
-
-On Fedora (prefer the [COPR package](#fedora), which installs these itself):
-
-```bash
-sudo dnf install bubblewrap cairo ffmpeg-free ffmpegthumbnailer fontconfig \
-  gdk-pixbuf2 glib2 gvfs libwayland-client libxkbcommon pango poppler-glib \
-  pulseaudio-libs vulkan-loader
-# On an X11 session:
-sudo dnf install libX11 libXcursor libXi libxkbcommon-x11
-# Optional SMB, AppImage icon, and broader camera RAW support:
-sudo dnf install gvfs-smb ImageMagick LibRaw dcraw squashfs-tools
-```
-
-Strata requires glibc **2.39 or newer**. It renders on the GPU through a Vulkan driver when one is installed and on the CPU otherwise, and plays preview sound through PulseAudio (or PipeWire's PulseAudio service) or ALSA. No GTK4, GtkSourceView, or GStreamer runtime dependencies are needed. Other glibc-based distributions may work when they provide equivalent runtime libraries, but their package names and binary compatibility vary. Systems with an older glibc must [build Strata from source](#development-and-documentation).
-
-Device discovery requires the GVfs UDisks2 volume monitor (`gvfs` on Arch and
-Fedora; `gvfs-daemons` on Debian/Ubuntu). Without that backend, removable drives
-may be absent from Devices. SMB support remains optional. Phones need additional
-backends; see [Connecting phones](#connecting-phones).
-
-If previews, thumbnails, network locations, or drives don't work after installation,
-open **Settings → Diagnostics** and select **Run**. It tests each of these features,
-names any missing package with an install command for your distribution that
-you can copy or run in your terminal, and
-**Copy report** copies the results for a bug report.
-
-#### 2. Download and verify
-
-From the [latest release](https://github.com/lgse/strata/releases/latest), download the `.tar.gz` matching `$target` together with `strata-update-manifest.json` and `strata-update-manifest.signatures.json` over HTTPS. The manifest is signed with the Ed25519 release key from [`data/update-keys.json`](data/update-keys.json), the same key the in-app updater trusts. Verify the signature, then compare the archive with its signed entry:
-
-```bash
-cd ~/Downloads
-archive="strata-<version>-${target}.tar.gz"
-key=$(curl -fsSL https://raw.githubusercontent.com/lgse/strata/main/data/update-keys.json | grep -o '[0-9a-f]\{64\}' | head -1)
-printf '302a300506032b6570032100%s' "$key" | tr a-f A-F | basenc --base16 -d > release-key.der
-{ printf 'strata-update-manifest-v1\0'; cat strata-update-manifest.json; } > signed-message
-grep -o '"signature":"[0-9a-f]*"' strata-update-manifest.signatures.json | head -1 | cut -d'"' -f4 | tr a-f A-F | basenc --base16 -d > signature
-openssl pkeyutl -verify -rawin -pubin -keyform DER -inkey release-key.der -sigfile signature -in signed-message
-grep -o "{\"name\":\"$archive\"[^}]*}" strata-update-manifest.json
-stat -c %s "$archive" && sha256sum "$archive"
-```
-
-The signature must verify, and the printed size and SHA-256 must equal the signed
-`size` and `sha256`. During a key rotation the signatures file lists one entry per
-key; pick the one whose `key_id` is the SHA-256 of your key's raw bytes. The
-`.sha256` files and GitHub build-provenance attestations are still published for
-packagers, and `gh attestation verify "$archive" --repo lgse/strata` remains an
-optional extra check, but neither replaces the signed manifest.
-
-Every verification you run must succeed. Extract the archive, install the binary,
-and confirm it starts:
-
-```bash
-tar -xzf "$archive"
-install -Dm755 "${archive%.tar.gz}/strata" "$HOME/.local/bin/strata"
-command -v strata
-strata
-```
-
-If `command -v` fails, add `$HOME/.local/bin` to your shell's `PATH`. Every archive contains `SOURCE_COMMIT`, identifying the exact source revision used by GitHub Actions.
-
-#### Debug a release crash
-
-Download the matching `strata-<version>-<target>.debug` asset from the same release and place it beside the installed `strata` binary, keeping its filename unchanged. Then run `coredumpctl debug strata`; GDB will load its Rust function names and source lines.
-
-#### 3. Update or uninstall
-
-In-app updates verify [signed release manifests](docs/signed-updates.md) inside Strata, without `gh`, a GitHub account, or a token. Releases published before signed manifests were introduced require manual installation; the updater never falls back to checksum-only verification.
-
-For a manual installation, use **Settings → Updates** for verified in-app updates, or repeat the download, verification, and `install` steps for a newer release. An in-app update also refreshes an already installed desktop entry and application icon from the new archive; it never creates desktop metadata that was not installed before. If the user opted into Strata's system file chooser, the update restarts the portal frontend so subsequent dialogs use the newly installed build. Package-managed installations are updated only by their system package manager. To remove a per-user installation, run `strata --uninstall-udiskie-unlock` before deleting the binary if you opted into encrypted-volume unlock, then:
-
-```bash
-rm -f ~/.local/bin/strata \
-  ~/.local/share/applications/io.github.lgse.Strata.desktop \
-  ~/.local/share/dbus-1/services/io.github.lgse.Strata.FileManager1.service \
-  ~/.local/share/icons/hicolor/scalable/apps/io.github.lgse.Strata.svg
-update-desktop-database ~/.local/share/applications 2>/dev/null || true
-gtk-update-icon-cache -qtf ~/.local/share/icons/hicolor 2>/dev/null || true
-```
-
-User preferences and custom themes remain under the XDG configuration directories so an uninstall does not destroy personal settings.
 
 ## Usage and desktop integration
 
@@ -482,49 +167,15 @@ busctl --user call org.freedesktop.FileManager1 /org/freedesktop/FileManager1 \
   org.freedesktop.FileManager1 ShowItems ass 1 "file://$HOME/Downloads" ""
 ```
 
-### Make Strata the Omarchy file manager
+### Make Strata the Kaizian file manager
 
-The XDG association above handles folders opened by applications. On current Lua-based Omarchy releases, also override the stock Nautilus shortcuts in `~/.config/hypr/bindings.lua` so Omarchy launches Strata directly.
+`kaizian default files strata` makes Strata the handler for folders, "Show in folder", the file
+chooser portal, <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> and the dock pin; `kaizian default
+files nautilus` puts Nautilus back.
 
-First inspect the active bindings and back up your user configuration:
+### Unlock encrypted volumes on Kaizian
 
-```bash
-omarchy menu keybindings --print | grep -i "file manager"
-cp ~/.config/hypr/bindings.lua ~/.config/hypr/bindings.lua.bak.$(date +%s)
-```
-
-Append these overrides to `~/.config/hypr/bindings.lua`:
-
-```lua
--- Use Strata instead of Nautilus for Omarchy's file-manager shortcuts.
-hl.unbind("SUPER + SHIFT + F")
-hl.unbind("SUPER + ALT + SHIFT + F")
-o.bind("SUPER + SHIFT + F", "File manager", { launch = "strata" })
-o.bind("SUPER + ALT + SHIFT + F", "File manager (cwd)",
-  "uwsm-app -- strata \"$(omarchy-cmd-terminal-cwd)\"")
-```
-
-The stock shortcut is <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>, not <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>. To support the Ctrl chord too, first confirm that it is not assigned to another action, then optionally append:
-
-```lua
-o.bind("CTRL + SHIFT + F", "File manager", { launch = "strata" })
-```
-
-Apply and validate the configuration:
-
-```bash
-hyprctl reload
-hyprctl configerrors
-omarchy menu keybindings --print | grep -i "file manager"
-```
-
-`hyprctl configerrors` should produce no errors. These user overrides survive Omarchy updates; do not edit files under `/usr/share/omarchy/`.
-
-### Unlock encrypted volumes on Omarchy
-
-On Omarchy 3 or 4, the installer asks whether to use Strata for encrypted-volume unlock (default No). **Settings → General → Desktop integration** includes **Unlock encrypted volumes**. Choose **Use Strata** so plugging in an encrypted drive opens Strata's password prompt instead of udiskie's dialog. **Restore default** returns udiskie to its previous configuration. When this version of Strata or a later one made the setup and udiskie's settings have not changed since, it puts back the original file byte for byte, comments and formatting included; otherwise it keeps your later changes and removes only Strata's.
-
-On generic Arch, the installer offers the same step only when `udiskie` is already on `PATH`. Restore there with `strata --uninstall-udiskie-unlock`; Settings for this row stays Omarchy-only.
+**Settings → General → Desktop integration** includes **Unlock encrypted volumes**. Choose **Use Strata** so plugging in an encrypted drive opens Strata's password prompt instead of udiskie's dialog. **Restore default** returns udiskie to its previous configuration. When this version of Strata or a later one made the setup and udiskie's settings have not changed since, it puts back the original file byte for byte, comments and formatting included; otherwise it keeps your later changes and removes only Strata's.
 
 The same setup is available unattended:
 
@@ -533,12 +184,12 @@ strata --install-udiskie-unlock
 strata --uninstall-udiskie-unlock
 ```
 
-This edits `~/.config/udiskie/config.yml` and records restore state in `~/.local/share/strata/udiskie-install/state.toml`. It is not a saved Strata preference. The Settings row appears only when Omarchy is detected and `udiskie` is on your `PATH`; the CLI flags are unattended and are not Omarchy-gated. Unattended installer opt-in is `--with-udiskie-unlock`.
+This edits `~/.config/udiskie/config.yml` and records restore state in `~/.local/share/strata/udiskie-install/state.toml`. It is not a saved Strata preference. The Settings row appears only when Kaizian is detected and `udiskie` is on your `PATH`; the CLI flags are unattended and are not Kaizian-gated. Unattended installer opt-in is `--with-udiskie-unlock`.
 
 ### Connecting phones
 
 Strata discovers and mounts phones through GIO/GVfs. The required phone backends
-are optional and are not installed by `install.sh`. On Arch Linux or Omarchy,
+are optional and are not installed by `install.sh`. On Arch Linux or Kaizian,
 install only the support you need:
 
 ```bash
@@ -621,7 +272,7 @@ the original. Camera thumbnails are cached only in memory. See
 for cleanup, caching, and sandbox details.
 
 If the phone is missing, check the backend package, try another data cable or USB
-port, and confirm the trust/file-transfer setting. On Arch/Omarchy, `lsusb` (from
+port, and confirm the trust/file-transfer setting. On Arch/Kaizian, `lsusb` (from
 `usbutils`) can confirm USB detection, but detection alone does not establish file
 access. For iPhone/iPad, also check `systemctl status usbmuxd.service` while the
 phone is connected. If the newly installed backend still is not discovered after
@@ -816,23 +467,23 @@ Use **Search settings** to filter options across pages and navigate to the close
 
 Turn on **Follow system light/dark mode** under **Settings → Appearance** to have Strata switch between the light and dark versions of your chosen Strata theme when your desktop switches between light and dark mode. Only the light/dark preference is followed; Strata keeps its own theme palettes and does not adopt the desktop's widget theme, icons, or accent color. Choose either version of a paired theme in the library to change the theme family without turning the switch off. Themes without a light/dark partner keep the same palette in both modes.
 
-Strata reads the desktop light/dark preference from `org.freedesktop.portal.Settings` (`org.freedesktop.appearance`, `color-scheme`). The portal uses `1` for dark, `2` for light, and `0` for no preference. This supports KDE and Flatpak. When the portal reports no preference or is unavailable, Strata follows GNOME's `org.gnome.desktop.interface` `color-scheme` key; `prefer-dark` selects dark and `default`, `prefer-light`, and unexpected values select light. When the switch is on, Strata waits up to 500 ms for the first portal result before applying its initial palette. It uses the GSettings result (or light) only after a portal failure, no preference, or timeout; after a timeout it updates when the portal reply arrives. The switch is hidden and a saved system selection is repaired only after neither source is available. **Follow system light/dark mode** and **Follow Omarchy** are exclusive; enabling either one turns the other off.
+Strata reads the desktop light/dark preference from `org.freedesktop.portal.Settings` (`org.freedesktop.appearance`, `color-scheme`). The portal uses `1` for dark, `2` for light, and `0` for no preference. This supports KDE and Flatpak. When the portal reports no preference or is unavailable, Strata follows GNOME's `org.gnome.desktop.interface` `color-scheme` key; `prefer-dark` selects dark and `default`, `prefer-light`, and unexpected values select light. When the switch is on, Strata waits up to 500 ms for the first portal result before applying its initial palette. It uses the GSettings result (or light) only after a portal failure, no preference, or timeout; after a timeout it updates when the portal reply arrives. The switch is hidden and a saved system selection is repaired only after neither source is available. **Follow system light/dark mode** and **Follow Kaizian** are exclusive; enabling either one turns the other off.
 
-### Follow Omarchy Quattro
+### Follow Kaizian
 
-On **Omarchy Quattro**, turn on **Follow Omarchy** under **Settings → Appearance**. Strata maps the active Omarchy palette to its semantic colors, monitors the current theme, and updates live whenever Omarchy's theme changes.
+On **Kaizian**, turn on **Follow Kaizian** under **Settings → Appearance**. Strata maps the active Kaizian palette to its semantic colors, monitors the current theme, and updates live whenever Kaizian's theme changes.
 
-This integration supports Omarchy Quattro only. The switch is hidden when Strata cannot find a valid Quattro current-theme state; legacy Omarchy theme layouts are not supported.
+The switch is hidden when Strata cannot find Kaizian's current theme (`theme.name` and `theme/colors.toml`). With no settings file yet, Strata starts out following Kaizian.
 
 ### Bundled themes
 
-Choose any of the 95 included themes from the searchable, light/dark-filterable library under **Settings → Appearance**, including Tokyo Night (the default), Azure Glow, Catppuccin, Everforest, Rosé Pine, Gruvbox, Nord, Dracula, Solarized, and Omarchy Light. Selecting a bundled theme turns off Omarchy following and keeps that theme active across restarts. While **Follow system light/dark mode** is on, the selection instead changes the theme family Strata switches within.
+Choose any of the 95 included themes from the searchable, light/dark-filterable library under **Settings → Appearance**, including Tokyo Night (the default), Azure Glow, Catppuccin, Everforest, Rosé Pine, Gruvbox, Nord, Dracula, Solarized, and Kaizian Light. Selecting a bundled theme turns off Kaizian following and keeps that theme active across restarts. While **Follow system light/dark mode** is on, the selection instead changes the theme family Strata switches within.
 
 ### Custom themes
 
 Select **Add a theme**, enter a name, and choose the semantic colors for the background, surfaces, text, accent, danger, muted and highlighted elements, borders, and dimmed text. Strata previews edits live and saves completed themes under **Your themes**.
 
-Custom themes are stored as shareable TOML files in `~/.config/strata/themes/`. A selected theme is re-read when its file changes on disk, so a generator that rewrites it in place (for example a [matugen](https://github.com/InioX/matugen) template following the wallpaper) updates open windows without a restart. See [Themes](docs/themes.md) for the schema, file location, live updates, and Omarchy color mapping.
+Custom themes are stored as shareable TOML files in `~/.config/strata/themes/`. A selected theme is re-read when its file changes on disk, so a generator that rewrites it in place (for example a [matugen](https://github.com/InioX/matugen) template following the wallpaper) updates open windows without a restart. See [Themes](docs/themes.md) for the schema, file location, live updates, and Kaizian color mapping.
 
 Corner roundness, density, text size, element glow, and surface transparency are configurable live under **Settings → Appearance**; see [Token overrides](docs/themes.md#token-overrides) for the status of `strata-kit`'s `overrides.toml` token-override support.
 
@@ -840,7 +491,7 @@ Corner roundness, density, text size, element glow, and surface transparency are
 
 Strata defaults to the **Stable** channel: only final tagged releases are ever offered, and a Stable install never receives, sees, or is notified about a prerelease.
 
-Strata checks for updates automatically by default: each time it starts, once its first window opens, and again when a window or **Settings → Updates** opens if no check has completed in the last 24 hours. Turning **Check for updates automatically** back on, or changing the channel, also runs a check. The check asks the update source for your installation: GitHub for release binaries and source builds, the AUR for AUR packages, the Omarchy package repository for Omarchy packages, or the local pacman sync database for other pacman packages. When a newer version is found, Strata also fetches that release's details from GitHub. Turning the switch off stops the automatic checks, discards the result of a check still running, hides any update notice already shown, and locks the channel. **Check now** still checks on demand, and the Updates page's release-notes card asks GitHub for the current version's notes when they are not already cached. Strata never downloads or installs an update without your confirmation.
+Strata checks for updates automatically by default: each time it starts, once its first window opens, and again when a window or **Settings → Updates** opens if no check has completed in the last 24 hours. Turning **Check for updates automatically** back on, or changing the channel, also runs a check. The check asks the update source for your installation: GitHub for release binaries and source builds, the AUR for AUR packages, the Kaizian package repository for Kaizian packages, or the local pacman sync database for other pacman packages. When a newer version is found, Strata also fetches that release's details from GitHub. Turning the switch off stops the automatic checks, discards the result of a check still running, hides any update notice already shown, and locks the channel. **Check now** still checks on demand, and the Updates page's release-notes card asks GitHub for the current version's notes when they are not already cached. Strata never downloads or installs an update without your confirmation.
 
 To try upcoming changes early, choose a channel in **Settings → Updates** (the channel is locked while automatic checks are off). **Preview** receives curated alpha, beta, and release-candidate builds but excludes nightlies. **Nightly** receives every recognised prerelease, including daily development builds. The update dialog and release notes always identify the exact build kind.
 
@@ -872,7 +523,7 @@ Plain-text and source previews are different: they stay in process because they 
 
 | Area | Details |
 | --- | --- |
-| Platform | 64-bit Linux with glibc 2.39+; designed for Omarchy and Wayland, with X11 support. |
+| Platform | 64-bit Linux with glibc 2.39+; designed for Kaizian and Wayland, with X11 support. |
 | Release architectures | `x86_64-unknown-linux-gnu` and `aarch64-unknown-linux-gnu` |
 | UI and runtime | Rust 2024, [Rune](https://github.com/anomalyco/rune) (`wgpu` GPU-accelerated UI and `rune::AudioOutput` Linux PCM audio), GIO/GLib, `syntect` syntax highlighting, Poppler GLib (sandboxed PDF rendering & text indexing), GDK Pixbuf (sandboxed image decoding), and Fontconfig |
 | Filesystems | Native Linux paths (including non-UTF-8 names) and GIO/GVfs locations; remote protocol availability depends on installed GVfs backends |
@@ -929,7 +580,7 @@ Updates settings page. See [distribution packaging](docs/packaging.md#building-w
 
 Store-based packages such as Nix build with `STRATA_INTEGRATIONS=package`, which
 turns off the runtime installers for the file chooser portal, the FileManager1
-service, the Omarchy shortcuts, and the udiskie unlock hook so the package can
+service, the Kaizian shortcuts, and the udiskie unlock hook so the package can
 ship those files itself. See [distribution packaging](docs/packaging.md#building-with-package-provided-integrations).
 
 Start with [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Deeper references:
@@ -946,7 +597,7 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Dee
 - [Performance baseline](docs/performance-baseline.md)
 - [Custom actions](docs/custom-actions.md)
 - [External file providers and bundled integrations](docs/file-providers.md)
-- [Themes and Omarchy integration](docs/themes.md)
+- [Themes and Kaizian integration](docs/themes.md)
 - [Unsafe code policy](docs/unsafe-code.md)
 - [Releasing](docs/releasing.md)
 

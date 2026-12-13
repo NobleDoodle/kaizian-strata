@@ -422,7 +422,7 @@ Chooses providers by content type and declared priority. Every provider receives
 
 ### Theme source
 
-Produces semantic tokens. Omarchy, generic system appearance, and user files are sources feeding one validated theme model.
+Produces semantic tokens. Kaizian, generic system appearance, and user files are sources feeding one validated theme model.
 
 ### Settings store
 

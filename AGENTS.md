@@ -196,4 +196,4 @@ three groups:
   `THIRD_PARTY_LICENSES.md` and upstream revisions current.
 - **Theming (`docs/themes.md`):** Style every visual state with semantic `Kit` /
   `strata-kit::Look` tokens—never static hex/RGB colors—so built-in, custom,
-  Omarchy, and transparency changes update live.
+  Kaizian, and transparency changes update live.

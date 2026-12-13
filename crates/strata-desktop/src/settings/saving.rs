@@ -347,8 +347,8 @@ impl Saving {
         record_changes(&mut self.dirty_keys, &self.last_queued, &snapshot);
         self.last_queued = snapshot.clone();
         // Never serialized, so a migration cannot show up as a change.
-        if preferences.legacy_omarchy_variant.is_none() {
-            self.dirty_keys.insert(("omarchy_variant".to_owned(), None));
+        if preferences.legacy_kaizian_variant.is_none() {
+            self.dirty_keys.insert(("kaizian_variant".to_owned(), None));
         }
         self.dirty_keys
             .extend(RETIRED_SETTINGS.map(|key| (key.to_owned(), None)));

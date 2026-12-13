@@ -59,7 +59,7 @@ fn probe_over(fonts: &[(&str, Vec<u8>)]) -> Probe {
 fn picker_leaves_out_families_that_draw_only_some_letters() {
     let mut probe = probe_over(&[
         (FAMILY, JETBRAINS_MONO.to_vec()),
-        ("Logo", font_mapping("omarchy\u{e900}")),
+        ("Logo", font_mapping("kaizian\u{e900}")),
         (
             "Capitals",
             font_mapping("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"),

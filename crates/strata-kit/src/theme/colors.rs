@@ -166,8 +166,8 @@ pub enum Source {
     Bundled,
     /// A file in `~/.config/strata/themes/`.
     Custom,
-    /// The current Omarchy theme.
-    Omarchy,
+    /// The current Kaizian theme.
+    Kaizian,
 }
 
 /// One theme: its id (a catalogue id or a file stem), its name as written, and its colours.

@@ -48,7 +48,7 @@ const REPOSITORY_DATABASE_LIMIT: u64 = 4 * 1024 * 1024;
 pub enum UpdateMethod {
     InPlace,
     Aur,
-    Omarchy,
+    Kaizian,
     Pacman,
 }
 
@@ -195,9 +195,9 @@ fn update_method_for(executable: &Path, pacman: &Path, os_release: &Path) -> Upd
         return UpdateMethod::InPlace;
     }
 
-    if fs::read_to_string(os_release).is_ok_and(|contents| os_release_has_id(&contents, "omarchy"))
+    if fs::read_to_string(os_release).is_ok_and(|contents| os_release_has_id(&contents, "kaizian"))
     {
-        UpdateMethod::Omarchy
+        UpdateMethod::Kaizian
     } else {
         UpdateMethod::Pacman
     }
@@ -312,16 +312,16 @@ fn parse_aur_package_version(value: &str) -> Option<Version> {
     None
 }
 
-pub(super) fn omarchy_repository_version() -> Result<Version, String> {
-    let server = omarchy_repository_server(Path::new(PACMAN_CONF))?;
-    let database_url = format!("{}/omarchy.db", server.trim_end_matches('/'));
+pub(super) fn kaizian_repository_version() -> Result<Version, String> {
+    let server = kaizian_repository_server(Path::new(PACMAN_CONF))?;
+    let database_url = format!("{}/kaizian.db", server.trim_end_matches('/'));
     let agent: ureq::Agent = ureq::Agent::config_builder()
         .timeout_global(Some(Duration::from_secs(10)))
         .build()
         .into();
     let mut response = agent.get(&database_url).call().map_err(|error| {
         rust_i18n::t!(
-            "could not query the Omarchy repository: %{error}",
+            "could not query the Kaizian repository: %{error}",
             error = NetworkError::from_ureq(&error).detail()
         )
         .into_owned()
@@ -334,47 +334,47 @@ pub(super) fn omarchy_repository_version() -> Result<Version, String> {
         .read_to_end(&mut database)
         .map_err(|error| {
             rust_i18n::t!(
-                "could not read the Omarchy repository: %{error}",
+                "could not read the Kaizian repository: %{error}",
                 error = NetworkError::from_io(&error).detail()
             )
             .into_owned()
         })?;
     if database.len() as u64 > REPOSITORY_DATABASE_LIMIT {
         return Err(crate::i18n::tr(
-            "Omarchy repository database exceeded the size limit",
+            "Kaizian repository database exceeded the size limit",
         ));
     }
     repository_database_version(&database, PACKAGE_NAME)
 }
 
-fn omarchy_repository_server(pacman_conf: &Path) -> Result<String, String> {
+fn kaizian_repository_server(pacman_conf: &Path) -> Result<String, String> {
     let output = Command::new(pacman_conf)
-        .args(["--repo", "omarchy", "Server"])
+        .args(["--repo", "kaizian", "Server"])
         .output()
         .map_err(|error| {
             rust_i18n::t!(
-                "could not read the Omarchy repository configuration: %{error}",
+                "could not read the Kaizian repository configuration: %{error}",
                 error = crate::services::io_error_detail(&error)
             )
             .into_owned()
         })?;
     if !output.status.success() {
-        return Err(crate::i18n::tr("Omarchy repository is not configured"));
+        return Err(crate::i18n::tr("Kaizian repository is not configured"));
     }
     let output = String::from_utf8(output.stdout)
-        .map_err(|_| crate::i18n::tr("Omarchy repository configuration is invalid"))?;
+        .map_err(|_| crate::i18n::tr("Kaizian repository configuration is invalid"))?;
     output
         .lines()
         .map(str::trim)
         .find(|line| line.starts_with("https://") || line.starts_with("http://"))
         .map(str::to_owned)
-        .ok_or_else(|| crate::i18n::tr("Omarchy repository configuration has no package server"))
+        .ok_or_else(|| crate::i18n::tr("Kaizian repository configuration has no package server"))
 }
 
 fn repository_database_version(database: &[u8], package: &str) -> Result<Version, String> {
     let decoder = zstd::stream::read::Decoder::new(database).map_err(|error| {
         rust_i18n::t!(
-            "could not decode the Omarchy repository: %{error}",
+            "could not decode the Kaizian repository: %{error}",
             error = error
         )
         .into_owned()
@@ -382,7 +382,7 @@ fn repository_database_version(database: &[u8], package: &str) -> Result<Version
     let mut archive = tar::Archive::new(decoder);
     let entries = archive.entries().map_err(|error| {
         rust_i18n::t!(
-            "could not read the Omarchy repository: %{error}",
+            "could not read the Kaizian repository: %{error}",
             error = error
         )
         .into_owned()
@@ -390,7 +390,7 @@ fn repository_database_version(database: &[u8], package: &str) -> Result<Version
     for entry in entries {
         let mut entry = entry.map_err(|error| {
             rust_i18n::t!(
-                "could not read the Omarchy repository: %{error}",
+                "could not read the Kaizian repository: %{error}",
                 error = error
             )
             .into_owned()
@@ -408,11 +408,11 @@ fn repository_database_version(database: &[u8], package: &str) -> Result<Version
         if repository_description_field(&description, "NAME") == Some(package) {
             return repository_description_field(&description, "VERSION")
                 .and_then(parse_package_version)
-                .ok_or_else(|| crate::i18n::tr("Omarchy repository returned an invalid version"));
+                .ok_or_else(|| crate::i18n::tr("Kaizian repository returned an invalid version"));
         }
     }
     Err(crate::i18n::tr(
-        "Strata is not available in the Omarchy repository",
+        "Strata is not available in the Kaizian repository",
     ))
 }
 
@@ -508,9 +508,9 @@ fn perform_install(
                 "This installation is managed by its package manager.",
             )));
         }
-        UpdateMethod::Omarchy => {
+        UpdateMethod::Kaizian => {
             return Err(InstallStop::Failed(crate::i18n::tr(
-                "This installation is managed by Omarchy; install updates with `omarchy update`.",
+                "This installation is managed by Kaizian; install updates with `kaizian update`.",
             )));
         }
         UpdateMethod::Pacman => {

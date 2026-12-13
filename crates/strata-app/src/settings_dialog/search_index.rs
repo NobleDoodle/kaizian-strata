@@ -288,7 +288,7 @@ const TARGETS: &[TargetDef] = &[
         "general",
         "desktop-integration",
         "Unlock encrypted volumes",
-        "encrypted luks password udiskie automount usb volume desktop integration omarchy",
+        "encrypted luks password udiskie automount usb volume desktop integration kaizian",
     ),
     row!(
         "default-directory",
@@ -312,17 +312,17 @@ const TARGETS: &[TargetDef] = &[
         "light dark mode day night appearance color scheme",
     ),
     row!(
-        "omarchy",
+        "kaizian",
         "theme",
         "theme-source",
-        "Follow Omarchy",
+        "Follow Kaizian",
         "appearance system theme quattro",
     ),
     row!(
-        "omarchy-variant",
+        "kaizian-variant",
         "theme",
         "theme-source",
-        "Omarchy variant",
+        "Kaizian variant",
         "appearance system theme quattro palette original normal darker dark high contrast brightness",
     ),
     row!(
@@ -613,7 +613,7 @@ fn translate_plain(locale: &str, message: &str) -> String {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) struct Availability {
     pub(super) system: bool,
-    pub(super) omarchy: bool,
+    pub(super) kaizian: bool,
     pub(super) udiskie: bool,
     pub(super) update_channel: bool,
     pub(super) update_release: bool,
@@ -798,7 +798,7 @@ fn append_custom_actions(rows: &mut Vec<IndexRow>, locale: &str, catalog: &Actio
 fn target_available(target: &TargetDef, avail: &Availability) -> bool {
     match target.id {
         "system-light-dark-mode" => avail.system,
-        "omarchy" | "omarchy-variant" => avail.omarchy,
+        "kaizian" | "kaizian-variant" => avail.kaizian,
         "udiskie-unlock" => avail.udiskie,
         "channel" => updater_enabled() && avail.update_channel,
         "release" => updater_enabled() && avail.update_release,

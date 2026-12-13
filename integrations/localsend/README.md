@@ -22,7 +22,7 @@ No official distribution repository packages LocalSend, so the page shows the
 check without an install command. Install it from the AUR (`localsend` or
 `localsend-bin`), the upstream `.deb` from the
 [releases page](https://github.com/localsend/localsend/releases), or your
-distribution's own repository where it has one, such as Omarchy's.
+distribution's own repository where it has one, such as Kaizian's.
 
 The program is looked up as `localsend`, then `localsend_app` (the upstream
 `.deb`), in Strata's trusted system directories, as Strata checks every

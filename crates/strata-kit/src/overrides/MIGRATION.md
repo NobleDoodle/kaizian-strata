@@ -34,7 +34,7 @@ color.bg_base = "#101018"
   like a theme switch. Deleting the file restores the theme's look.
 - Every unknown token, wrong value and syntax error is reported with its line and column, and
   every other row still applies. Settings → Appearance shows how many problems the file has.
-- Overrides apply last: after the theme, Omarchy following, corner roundness, density and
+- Overrides apply last: after the theme, Kaizian following, corner roundness, density and
   text size. Corner roundness doesn't scale an overridden radius, as it didn't scale one in
   the stylesheet. An override of `glow.on` wins over the Element glow setting.
 - Component tokens (such as `sidebar.row.height`) are part of Strata's interface: renaming

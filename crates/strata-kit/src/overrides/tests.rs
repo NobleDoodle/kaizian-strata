@@ -9,7 +9,7 @@ use crate::theme::{Rgba8, bundled_theme};
 use crate::tokens;
 
 fn theme_look(dark: bool) -> Look {
-    bundled_theme(if dark { "tokyo-night" } else { "omarchy-light" })
+    bundled_theme(if dark { "tokyo-night" } else { "kaizian-light" })
         .unwrap()
         .look()
 }

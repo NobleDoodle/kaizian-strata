@@ -11,7 +11,7 @@
 
 # Syntax: 0E keywords, 0B strings, 09 constants, 0A types, 0C preprocessor.
 # Catppuccin uses catppuccin-mocha; Tokyo Night uses tokyo-night-dark.
-# Azure Glow and Omarchy Light use original curated syntax palettes.
+# Azure Glow and Kaizian Light use original curated syntax palettes.
 
 [[themes]]
 id = "0x96f"
@@ -1310,8 +1310,8 @@ syntax_type = "#fac863"
 syntax_preprocessor = "#5fb3b3"
 
 [[themes]]
-id = "omarchy-light"
-name = "Omarchy Light"
+id = "kaizian-light"
+name = "Kaizian Light"
 background = "#edf2f6"
 surface = "#f8fafc"
 text = "#1f2d38"

@@ -3,7 +3,7 @@
 #[cfg(test)]
 mod tests;
 
-mod omarchy;
+mod kaizian;
 pub mod udiskie;
 
 use std::{
@@ -24,7 +24,7 @@ use serde::{Deserialize, Serialize};
 
 use glib::{KeyFile, KeyFileFlags};
 
-pub use omarchy::omarchy_is_present;
+pub use kaizian::kaizian_is_present;
 
 const FILE_CHOOSER_KEY: &str = "org.freedesktop.impl.portal.FileChooser";
 const PORTAL_FILE: &str = "strata.portal";
@@ -154,7 +154,7 @@ pub fn install_file_manager() -> Result<String, String> {
     let previous = query_default_file_manager().filter(|id| id != DESKTOP_ID);
     install_file_manager_at(&context, &executable, previous.as_deref())?;
     set_default_file_manager()?;
-    omarchy::install(&context, &executable)?;
+    kaizian::install(&context, &executable)?;
     reload_dbus();
     Ok("Installed Strata as the default file manager. Reveal and Open Containing Folder from other apps will now use Strata.".into())
 }
@@ -169,7 +169,7 @@ pub fn uninstall_file_manager() -> Result<String, String> {
             detected_nautilus,
             restore_default_file_manager,
         )?;
-        omarchy::restore(&context)?;
+        kaizian::restore(&context)?;
         Ok(restored)
     })?;
     reload_dbus();
@@ -327,13 +327,13 @@ fn file_manager_status_at(context: &SetupContext) -> Result<FileManagerStatus, S
             .join(FILE_MANAGER_STATE_DIRECTORY)
             .join(FILE_MANAGER_STATE_FILE)
             .exists()
-        || omarchy::has_installation(context)?;
+        || kaizian::has_installation(context)?;
     let default = query_default_file_manager().as_deref() == Some(DESKTOP_ID);
     Ok(FileManagerStatus {
         default,
         has_service,
         has_installation,
-        shortcuts: omarchy::shortcuts_configured(context)?,
+        shortcuts: kaizian::shortcuts_configured(context)?,
     })
 }
 

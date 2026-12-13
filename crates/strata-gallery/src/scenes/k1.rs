@@ -8,7 +8,7 @@ use strata_kit::icons::IconName;
 use strata_kit::look::Look;
 use strata_kit::shape::LookParams;
 use strata_kit::slots;
-use strata_kit::theme::omarchy::{self, Variant};
+use strata_kit::theme::kaizian::{self, Variant};
 use strata_kit::theme::{self, Key as Role, Theme, bundled, bundled_theme};
 
 use crate::{Gallery, Scene};
@@ -18,8 +18,8 @@ use crate::{Gallery, Scene};
 pub enum Shown {
     /// A bundled theme, by id.
     Bundled(&'static str),
-    /// An Omarchy theme from one of the page's Quattro fixtures, in a variant.
-    Omarchy { light: bool, variant: Variant },
+    /// A Kaizian theme from one of the page's Quattro fixtures, in a variant.
+    Kaizian { light: bool, variant: Variant },
 }
 
 #[derive(Default)]
@@ -72,13 +72,13 @@ pub fn theme_of(shown: Shown) -> Theme {
         Shown::Bundled(id) => bundled_theme(id)
             .unwrap_or_else(|| panic!("{id} is bundled"))
             .clone(),
-        Shown::Omarchy { light, variant } => {
+        Shown::Kaizian { light, variant } => {
             let (name, colors) = if light {
                 ("paper", PAPER)
             } else {
                 ("ember", EMBER)
             };
-            omarchy::theme(name, colors, variant).unwrap_or_else(|| panic!("{name} maps"))
+            kaizian::theme(name, colors, variant).unwrap_or_else(|| panic!("{name} maps"))
         }
     }
 }
@@ -111,8 +111,8 @@ fn bundled_scene(g: &mut Gallery, dark: bool, id: &'static str) {
     open(g, dark, Shown::Bundled(id));
 }
 
-fn omarchy_scene(g: &mut Gallery, dark: bool, variant: Variant) {
-    let shown = Shown::Omarchy {
+fn kaizian_scene(g: &mut Gallery, dark: bool, variant: Variant) {
+    let shown = Shown::Kaizian {
         light: !dark,
         variant,
     };
@@ -133,37 +133,37 @@ pub const SCENES: &[Scene] = &[
         bundled_scene(g, true, "gruvbox-dark-hard")
     }),
     ("k1-curated-light", |g| {
-        bundled_scene(g, false, "omarchy-light")
+        bundled_scene(g, false, "kaizian-light")
     }),
     ("k1-curated-dark", |g| bundled_scene(g, true, "azure-glow")),
 ];
 
 pub const REVIEW: &[Scene] = &[
     ("k1-theme-light", |g| {
-        let shown = named("omarchy-light");
+        let shown = named("kaizian-light");
         open(g, false, shown)
     }),
     ("k1-theme-dark", |g| {
         let shown = named(theme::DEFAULT_ID);
         open(g, true, shown)
     }),
-    ("k1-omarchy-lighter-light", |g| {
-        omarchy_scene(g, false, Variant::Lighter)
+    ("k1-kaizian-lighter-light", |g| {
+        kaizian_scene(g, false, Variant::Lighter)
     }),
-    ("k1-omarchy-lighter-dark", |g| {
-        omarchy_scene(g, true, Variant::Lighter)
+    ("k1-kaizian-lighter-dark", |g| {
+        kaizian_scene(g, true, Variant::Lighter)
     }),
-    ("k1-omarchy-darker-light", |g| {
-        omarchy_scene(g, false, Variant::Darker)
+    ("k1-kaizian-darker-light", |g| {
+        kaizian_scene(g, false, Variant::Darker)
     }),
-    ("k1-omarchy-darker-dark", |g| {
-        omarchy_scene(g, true, Variant::Darker)
+    ("k1-kaizian-darker-dark", |g| {
+        kaizian_scene(g, true, Variant::Darker)
     }),
-    ("k1-omarchy-contrast-light", |g| {
-        omarchy_scene(g, false, Variant::Contrast)
+    ("k1-kaizian-contrast-light", |g| {
+        kaizian_scene(g, false, Variant::Contrast)
     }),
-    ("k1-omarchy-contrast-dark", |g| {
-        omarchy_scene(g, true, Variant::Contrast)
+    ("k1-kaizian-contrast-dark", |g| {
+        kaizian_scene(g, true, Variant::Contrast)
     }),
 ];
 
@@ -194,7 +194,7 @@ fn roles(g: &Gallery, look: &Look, theme: Option<&Theme>) -> El {
     let kit = &look.kit;
     let source = match g.theme {
         Some(Shown::Bundled(_)) => "Bundled".to_owned(),
-        Some(Shown::Omarchy { variant, .. }) => format!("Omarchy, {variant:?}"),
+        Some(Shown::Kaizian { variant, .. }) => format!("Kaizian, {variant:?}"),
         None => "rune-kit's fallback kit".to_owned(),
     };
     let appearance = if kit.dark { "dark" } else { "light" };
@@ -251,12 +251,12 @@ fn roles(g: &Gallery, look: &Look, theme: Option<&Theme>) -> El {
 /// The theme list's first entry: no theme, rune-kit's fallback kit.
 const NEUTRAL: &str = "Neutral";
 
-/// The theme list's row for `shown`; an Omarchy theme has none.
+/// The theme list's row for `shown`; a Kaizian theme has none.
 fn pick_key(shown: Option<Shown>) -> Option<String> {
     match shown {
         None => Some("k1-pick-neutral".to_owned()),
         Some(Shown::Bundled(id)) => Some(format!("k1-pick-{id}")),
-        Some(Shown::Omarchy { .. }) => None,
+        Some(Shown::Kaizian { .. }) => None,
     }
 }
 
@@ -359,10 +359,10 @@ pub fn on_key(g: &mut Gallery, key: &KeyEvent, tx: &mut Tx) -> bool {
             let at = if delta > 0 { 0 } else { n - 1 };
             Shown::Bundled(themes[at as usize].id.as_str())
         }
-        Some(Shown::Omarchy { light, variant }) => {
+        Some(Shown::Kaizian { light, variant }) => {
             let all = [Variant::Lighter, Variant::Darker, Variant::Contrast];
             let at = all.iter().position(|&v| v == variant).unwrap_or(0) as i64;
-            Shown::Omarchy {
+            Shown::Kaizian {
                 light,
                 variant: all[(at + delta).rem_euclid(3) as usize],
             }

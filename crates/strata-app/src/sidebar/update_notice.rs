@@ -152,8 +152,8 @@ fn update_tooltip(release: &ReleaseMetadata, method: UpdateMethod) -> String {
                 .map_or_else(|| tr("your package manager"), ManagedInstall::manager)
         )
         .into_owned(),
-        UpdateMethod::Omarchy => rust_i18n::t!(
-            "Strata v%{value1} is available through Omarchy",
+        UpdateMethod::Kaizian => rust_i18n::t!(
+            "Strata v%{value1} is available through Kaizian",
             value1 = release.version
         )
         .into_owned(),

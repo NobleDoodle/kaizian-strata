@@ -108,7 +108,7 @@ the offer with `strata --dismiss-portal-prompt`, without changing portal prefere
 
 ## Per-user installation
 
-Ensure `xdg-desktop-portal` is installed. The Arch/Omarchy installer includes it
+Ensure `xdg-desktop-portal` is installed. The Arch/Kaizian installer includes it
 when file chooser integration is selected. Close active file dialogs before
 enabling or restoring the chooser: setup restarts the portal frontend.
 

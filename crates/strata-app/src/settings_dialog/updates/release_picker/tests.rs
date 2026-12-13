@@ -414,7 +414,7 @@ fn visibility_search_and_structural_aliases_require_in_place_method() {
             .unwrap();
             for (method, m) in [
                 (UpdateMethod::Pacman, None),
-                (UpdateMethod::Omarchy, None),
+                (UpdateMethod::Kaizian, None),
                 (UpdateMethod::Aur, Some(managed)),
             ] {
                 host.app_mut()

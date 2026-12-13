@@ -311,7 +311,7 @@ impl SettingsDialog {
         let updates = updates::UpdatesState::new(prefs);
         let avail = search_index::Availability {
             system: true,
-            omarchy: false,
+            kaizian: false,
             udiskie: !strata_desktop::build_info::runtime_integrations_enabled(),
             update_channel: updates.has_release_channel(),
             update_release: updates.has_release_picker(),
@@ -685,11 +685,11 @@ impl Part for SettingsDialog {
     }
 }
 
-pub(crate) fn on_omarchy_removed(app: &mut App, was_following: bool) {
+pub(crate) fn on_kaizian_removed(app: &mut App, was_following: bool) {
     if was_following {
         app.settings_dialog.theme_editor.clear_preview_tracking();
     }
-    if app.settings_dialog.open_choice == Some("omarchy-variant") {
+    if app.settings_dialog.open_choice == Some("kaizian-variant") {
         app.settings_dialog.open_choice = None;
     }
 }
@@ -697,7 +697,7 @@ pub(crate) fn on_omarchy_removed(app: &mut App, was_following: bool) {
 fn search_availability(app: &App) -> search_index::Availability {
     search_index::Availability {
         system: shell::themes(app).system_available(),
-        omarchy: shell::themes(app).omarchy_available(),
+        kaizian: shell::themes(app).kaizian_available(),
         udiskie: app.settings_dialog.desktop_integration.udiskie_available(),
         update_channel: app.settings_dialog.updates.has_release_channel(),
         update_release: app.settings_dialog.updates.has_release_picker(),
@@ -754,8 +754,8 @@ fn sync_open_settings(app: &mut App) -> bool {
         changed = true;
     }
     let avail = search_availability(app);
-    if app.settings_dialog.open_choice == Some("omarchy-variant")
-        && (!avail.omarchy || shell::preferences(app).mode != "omarchy")
+    if app.settings_dialog.open_choice == Some("kaizian-variant")
+        && (!avail.kaizian || shell::preferences(app).mode != "kaizian")
     {
         app.settings_dialog.open_choice = None;
         changed = true;

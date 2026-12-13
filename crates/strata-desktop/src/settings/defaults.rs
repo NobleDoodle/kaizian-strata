@@ -10,8 +10,8 @@ impl Default for Preferences {
         Self {
             mode: "theme".to_owned(),
             theme: "tokyo-night".to_owned(),
-            legacy_omarchy_variant: None,
-            omarchy_variants: HashMap::new(),
+            legacy_kaizian_variant: None,
+            kaizian_variants: HashMap::new(),
             folder_peeking: false,
             single_click_previews: true,
             columns_mirror_selection: true,

@@ -156,16 +156,16 @@ fn old_instance_retirement_versions_and_methods() {
     let (own, unown) = (root.path().join("own"), root.path().join("unown"));
     write_exec(&own, "#!/bin/sh\nexit 0\n");
     write_exec(&unown, "#!/bin/sh\nexit 1\n");
-    let (omarchy, arch) = (root.path().join("omarchy"), root.path().join("arch"));
-    fs::write(&omarchy, "ID=omarchy\nID_LIKE=arch\n").expect("ok");
+    let (kaizian, arch) = (root.path().join("kaizian"), root.path().join("arch"));
+    fs::write(&kaizian, "ID=kaizian\nID_LIKE=arch\n").expect("ok");
     fs::write(&arch, "ID=arch\n").expect("ok");
     assert_eq!(
-        update_method_for(Path::new("/usr/bin/strata"), &own, &omarchy),
-        UpdateMethod::Omarchy
+        update_method_for(Path::new("/usr/bin/strata"), &own, &kaizian),
+        UpdateMethod::Kaizian
     );
     assert_eq!(
-        update_method_for(Path::new("/usr/bin/strata"), root.path(), &omarchy),
-        UpdateMethod::Omarchy
+        update_method_for(Path::new("/usr/bin/strata"), root.path(), &kaizian),
+        UpdateMethod::Kaizian
     );
     assert_eq!(
         update_method_for(Path::new("/usr/bin/strata"), &own, &arch),

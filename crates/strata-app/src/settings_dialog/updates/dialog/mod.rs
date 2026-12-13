@@ -332,7 +332,7 @@ pub(super) fn on_primary_press(app: &mut App, tx: &mut Tx) {
             return;
         }
     }
-    if matches!(method, UpdateMethod::Aur | UpdateMethod::Omarchy) {
+    if matches!(method, UpdateMethod::Aur | UpdateMethod::Kaizian) {
         launch_managed(app, method, generation);
         return;
     }

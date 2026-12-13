@@ -75,7 +75,7 @@ fn action(id: &str, name: &str, desc: Option<&str>) -> Rc<ActionHandle> {
 fn all_avail() -> Availability {
     Availability {
         system: true,
-        omarchy: true,
+        kaizian: true,
         udiskie: true,
         update_channel: true,
         update_release: true,

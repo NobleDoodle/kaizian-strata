@@ -1,0 +1,14 @@
+# The two shortcut blocks upstream's install.sh wrote (Lua for 4, hyprlang for 3), kept as the restore test's input.
+-- strata-installer: file-manager start
+hl.unbind("SUPER + SHIFT + F")
+hl.unbind("SUPER + ALT + SHIFT + F")
+o.bind("SUPER + SHIFT + F", "File manager", { launch = "$BIN_PATH" })
+o.bind("SUPER + ALT + SHIFT + F", "File manager (cwd)",
+  "uwsm-app -- $BIN_PATH \"\$(kaizian-cmd-terminal-cwd)\"")
+-- strata-installer: file-manager end
+# strata-installer: file-manager start
+unbind = SUPER SHIFT, F
+unbind = SUPER ALT SHIFT, F
+bindd = SUPER SHIFT, F, File manager, exec, uwsm-app -- $BIN_PATH
+bindd = SUPER ALT SHIFT, F, File manager (cwd), exec, uwsm-app -- $BIN_PATH "\$(kaizian-cmd-terminal-cwd)"
+# strata-installer: file-manager end

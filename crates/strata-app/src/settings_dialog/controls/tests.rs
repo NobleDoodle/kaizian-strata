@@ -43,8 +43,8 @@ fn assert_op(actual: f32, want: f32, ctx: &str) {
     );
 }
 
-fn seed_omarchy() {
-    let st = launch::home_directory().join(".local/state/omarchy/current");
+fn seed_kaizian() {
+    let st = launch::home_directory().join(".local/state/kaizian/current");
     fs::create_dir_all(st.join("theme")).unwrap();
     fs::write(st.join("theme.name"), "qa-theme\n").unwrap();
     fs::write(
@@ -59,7 +59,7 @@ fn disabled_rows_dim_once_and_dropdowns_expose_single_button_role() {
     hosted_after(
         MODULE,
         "disabled_rows_dim_once_and_dropdowns_expose_single_button_role",
-        seed_omarchy,
+        seed_kaizian,
         |mut host| {
             host.app_mut()
                 .settings_dialog
@@ -133,12 +133,12 @@ fn disabled_rows_dim_once_and_dropdowns_expose_single_button_role() {
                 .is_empty()
             );
 
-            // Appearance: Omarchy variant, slider, and field dim once.
+            // Appearance: Kaizian variant, slider, and field dim once.
             click(&mut host, "settings-nav-theme");
             assert_op(
-                opacity(&host, "settings-choice-omarchy-variant-toggle"),
+                opacity(&host, "settings-choice-kaizian-variant-toggle"),
                 DISABLED_OPACITY,
-                "omarchy",
+                "kaizian",
             );
             assert_op(
                 opacity(&host, "settings-background-transparency"),
@@ -182,13 +182,13 @@ fn disabled_rows_dim_once_and_dropdowns_expose_single_button_role() {
                 "enabled",
             );
             let managed: ManagedInstall = toml::from_str(
-                "manager = \"Omarchy\"\npackage = \"strata\"\nchannel = \"stable\"\n",
+                "manager = \"Kaizian\"\npackage = \"strata\"\nchannel = \"stable\"\n",
             )
             .unwrap();
             host.app_mut()
                 .settings_dialog
                 .updates
-                .set_test_install(UpdateMethod::Omarchy, Some(managed));
+                .set_test_install(UpdateMethod::Kaizian, Some(managed));
             idle(&mut host);
             assert_op(
                 opacity(&host, "settings-choice-release-channel-toggle"),

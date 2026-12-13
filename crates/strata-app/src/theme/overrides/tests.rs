@@ -98,12 +98,12 @@ fn overrides_apply_across_theme_modes() {
             let ui = UiThread::claim().unwrap();
             let mut first = Offscreen::new(ui, startup::load_settings());
 
-            // Overrides layer on dark, light, preview, and Omarchy modes.
-            let omarchy = crate::launch::home_directory().join(".local/state/omarchy/current");
-            fs::create_dir_all(omarchy.join("theme")).unwrap();
-            fs::write(omarchy.join("theme.name"), "demo\n").unwrap();
+            // Overrides layer on dark, light, preview, and Kaizian modes.
+            let kaizian = crate::launch::home_directory().join(".local/state/kaizian/current");
+            fs::create_dir_all(kaizian.join("theme")).unwrap();
+            fs::write(kaizian.join("theme.name"), "demo\n").unwrap();
             fs::write(
-                omarchy.join("theme/colors.toml"),
+                kaizian.join("theme/colors.toml"),
                 "background = \"#111111\"\nforeground = \"#eeeeee\"\naccent = \"#3399ff\"\n",
             )
             .unwrap();
@@ -113,7 +113,7 @@ fn overrides_apply_across_theme_modes() {
             ).unwrap();
             first.runtime().update(|a: &mut App, tx| {
                 assert!(shell::reload_overrides(a));
-                assert!(shell::reload_omarchy(a));
+                assert!(shell::reload_kaizian(a));
                 shell::follow_look_tx(a, tx);
             });
             assert_eq!(
@@ -150,7 +150,7 @@ fn overrides_apply_across_theme_modes() {
 
             first.runtime().update(|a: &mut App, tx| {
                 shell::saved(a).clear_theme_preview();
-                shell::saved(a).change(|p| p.mode = "omarchy".into());
+                shell::saved(a).change(|p| p.mode = "kaizian".into());
                 shell::follow_look_tx(a, tx);
             });
             assert_eq!(

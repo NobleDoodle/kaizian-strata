@@ -53,13 +53,13 @@ pub(crate) use held::{held_modifiers, modifiers};
 pub(crate) use preferences::set_system_dark;
 use preferences::{PowerMonitorGuard, WindowServices, sync_browser_freshness};
 pub(crate) use preferences::{
-    adopt_custom_themes, adopt_omarchy, adopt_overrides, follow_another_window, follow_look,
+    adopt_custom_themes, adopt_kaizian, adopt_overrides, follow_another_window, follow_look,
     follow_look_tx, language_restart_required, reload_custom_themes, resync_column_sorts,
     sync_default_preferences, sync_folder_sorts, sync_freshness, sync_live_preferences,
     sync_preserve_fill_on_removal, themes,
 };
 #[cfg(test)]
-pub(crate) use preferences::{reload_omarchy, reload_overrides};
+pub(crate) use preferences::{reload_kaizian, reload_overrides};
 pub(crate) use presence::window_shown;
 pub(crate) use siblings::{
     all_browsers, live_update_preferences, register_formatting, share_settings, window_id,
@@ -131,7 +131,7 @@ pub(crate) struct Window {
     _thumbnail_operations: strata_core::file_activity::Subscription,
     /// The per-folder views, one store for the process ([`crate::folder_views`]).
     folder_views: folder_views::Kept,
-    /// Theme library, Omarchy state, and system appearance monitor (`crate::theme`).
+    /// Theme library, Kaizian state, and system appearance monitor (`crate::theme`).
     themes: crate::theme::ThemeEngine,
     /// Whether the host allows motion (`Offscreen::without_animations` clears it).
     animations_allowed: bool,

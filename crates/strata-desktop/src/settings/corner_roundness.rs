@@ -8,7 +8,7 @@ use std::{
 use serde::{Deserialize, Deserializer, Serialize};
 
 const OS_RELEASE_PATH: &str = "/etc/os-release";
-const SYSTEM_OMARCHY_VERSION_PATH: &str = "/usr/share/omarchy/version";
+const SYSTEM_KAIZIAN_VERSION_PATH: &str = "/usr/share/kaizian/version";
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize)]
 #[serde(transparent)]
@@ -40,13 +40,13 @@ impl Default for CornerRoundness {
     }
 }
 
-/// Default corner roundness when omitted from `settings.toml`: square on Omarchy, rounded elsewhere.
+/// Default corner roundness when omitted from `settings.toml`: square on Kaizian, rounded elsewhere.
 pub fn default_corner_roundness() -> CornerRoundness {
     let user_version =
-        env::var_os("HOME").map(|home| PathBuf::from(home).join(".local/share/omarchy/version"));
+        env::var_os("HOME").map(|home| PathBuf::from(home).join(".local/share/kaizian/version"));
     default_corner_roundness_for(
         Path::new(OS_RELEASE_PATH),
-        Path::new(SYSTEM_OMARCHY_VERSION_PATH),
+        Path::new(SYSTEM_KAIZIAN_VERSION_PATH),
         user_version.as_deref(),
     )
 }
@@ -56,27 +56,27 @@ fn default_corner_roundness_for(
     system_version: &Path,
     user_version: Option<&Path>,
 ) -> CornerRoundness {
-    if is_omarchy(os_release, system_version, user_version) {
+    if is_kaizian(os_release, system_version, user_version) {
         CornerRoundness::SQUARE
     } else {
         CornerRoundness::DEFAULT
     }
 }
 
-fn is_omarchy(os_release: &Path, system_version: &Path, user_version: Option<&Path>) -> bool {
-    os_release_is_omarchy(os_release)
+fn is_kaizian(os_release: &Path, system_version: &Path, user_version: Option<&Path>) -> bool {
+    os_release_is_kaizian(os_release)
         || system_version.is_file()
         || user_version.is_some_and(Path::is_file)
 }
 
-fn os_release_is_omarchy(path: &Path) -> bool {
+fn os_release_is_kaizian(path: &Path) -> bool {
     fs::read_to_string(path).is_ok_and(|contents| {
         contents.lines().any(|line| {
             line.strip_prefix("ID=").is_some_and(|value| {
                 value
                     .trim()
                     .trim_matches(|character| character == '\'' || character == '"')
-                    .eq_ignore_ascii_case("omarchy")
+                    .eq_ignore_ascii_case("kaizian")
             })
         })
     })

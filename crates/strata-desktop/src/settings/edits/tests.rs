@@ -3,18 +3,18 @@
 use std::time::Duration;
 
 use super::{
-    MAX_ICONS_THUMBNAIL_SIZE, MIN_ICONS_THUMBNAIL_SIZE, OmarchyVariant, Preferences,
+    MAX_ICONS_THUMBNAIL_SIZE, MIN_ICONS_THUMBNAIL_SIZE, KaizianVariant, Preferences,
     ThemeAvailability,
 };
 use crate::{sandbox::MediaPreviewBackend, services::SearchLimits};
 
 #[test]
-fn theme_repair_omarchy_migration_and_preference_edits() {
-    for (mode, theme, omarchy, exists, exp_mode, exp_theme) in [
+fn theme_repair_kaizian_migration_and_preference_edits() {
+    for (mode, theme, kaizian, exists, exp_mode, exp_theme) in [
         ("system", "unknown-id", true, true, "system", "azure-glow"),
-        ("omarchy", "azure-glow", false, true, "theme", "azure-glow"),
+        ("kaizian", "azure-glow", false, true, "theme", "azure-glow"),
         ("bogus", "azure-glow", false, true, "theme", "azure-glow"),
-        ("theme", "azure-glow", true, false, "omarchy", "azure-glow"),
+        ("theme", "azure-glow", true, false, "kaizian", "azure-glow"),
     ] {
         let mut p = Preferences {
             mode: mode.into(),
@@ -24,34 +24,34 @@ fn theme_repair_omarchy_migration_and_preference_edits() {
         p.normalize_theme_selection(
             |id| id == "azure-glow",
             ThemeAvailability {
-                omarchy,
+                kaizian,
                 settings_file_exists: exists,
             },
         );
         assert_eq!((p.mode.as_str(), p.theme.as_str()), (exp_mode, exp_theme));
     }
 
-    // Omarchy variant migration keeps Contrast, normalizes Lighter -> Darker, drops default.
+    // Kaizian variant migration keeps Contrast, normalizes Lighter -> Darker, drops default.
     let mut p = Preferences {
-        legacy_omarchy_variant: Some(OmarchyVariant::Contrast),
+        legacy_kaizian_variant: Some(KaizianVariant::Contrast),
         ..Preferences::default()
     };
-    let active = p.migrate_active_omarchy_theme(" tokyo-night ");
+    let active = p.migrate_active_kaizian_theme(" tokyo-night ");
     assert_eq!(active, "tokyo-night");
-    assert_eq!(p.omarchy_variant(Some(&active)), OmarchyVariant::Contrast);
-    assert!(p.legacy_omarchy_variant.is_none());
-    assert!(!p.set_omarchy_variant(&active, OmarchyVariant::Contrast));
-    assert!(p.set_omarchy_variant(&active, OmarchyVariant::Darker));
-    assert!(!p.omarchy_variants.contains_key(&active));
+    assert_eq!(p.kaizian_variant(Some(&active)), KaizianVariant::Contrast);
+    assert!(p.legacy_kaizian_variant.is_none());
+    assert!(!p.set_kaizian_variant(&active, KaizianVariant::Contrast));
+    assert!(p.set_kaizian_variant(&active, KaizianVariant::Darker));
+    assert!(!p.kaizian_variants.contains_key(&active));
 
     let mut lighter = Preferences {
-        legacy_omarchy_variant: Some(OmarchyVariant::Lighter),
+        legacy_kaizian_variant: Some(KaizianVariant::Lighter),
         ..Preferences::default()
     };
-    lighter.migrate_active_omarchy_theme("nord");
+    lighter.migrate_active_kaizian_theme("nord");
     assert_eq!(
-        lighter.omarchy_variant(Some("nord")),
-        OmarchyVariant::Darker
+        lighter.kaizian_variant(Some("nord")),
+        KaizianVariant::Darker
     );
 
     // Video backend, search limits, and adopt_defaults clamping.

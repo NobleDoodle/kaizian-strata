@@ -13,8 +13,8 @@ or missing targets, and longer chains are refused. A missing file is created
 with owner-only permissions; an existing one keeps its permission bits.
 `crates/strata-app/src/theme.rs` and `crates/strata-app/src/appearance/` manage
 the theme catalog, `strata-kit::Look` synthesis, custom themes,
-system light/dark mode following, Omarchy following, and surface transparency.
-Fresh installations select Tokyo Night, unless an available Omarchy theme is
+system light/dark mode following, Kaizian following, and surface transparency.
+Fresh installations select Tokyo Night, unless an available Kaizian theme is
 followed automatically. Saved theme choices remain unchanged. Folder peeking is
 off by default when no value is saved; explicitly saved choices are preserved.
 Enable it under **Settings → General → Browsing**. When enabled, automatic
@@ -45,7 +45,7 @@ a full disk recovers once its cause is fixed. The first failure also opens a
 last only until Strata closes. It appears once per failure streak, in the active
 browser window where the change was made, and again only after a save has
 succeeded and then failed. A failure while no browser window is active, such as
-a background Omarchy theme update, is only logged and leaves the notice for the
+a background Kaizian theme update, is only logged and leaves the notice for the
 next failure. If an existing settings file cannot be read
 or parsed as TOML, startup logs a warning and uses temporary defaults. Preference
 changes still apply in memory, but saving is disabled for that session
@@ -82,11 +82,11 @@ not from another control that might be midway through synchronization.
 | File icon colors | Brand colors by default: Catppuccin file-type icons keep their own palette, Mocha on dark themes and Latte on light ones. Theme colors draws every one of their strokes in the theme accent instead. Applied through `strata-kit::icons` before Settings opens and live across windows and rebuilt views; Lucide interface icons and folders are unaffected. Set under **Settings → Appearance → File icons**. |
 | Element glow | Shared semantic glow token is updated in `strata-kit::Look` when appearance preferences change, before Settings opens and live across windows, dialogs, menus, and rebuilt views. Focus outlines and ordinary depth shadows are preserved. The video preview's ambient light, and the band it needs around the frame, follow the same switch live. |
 | Reduced motion | Read before any window is constructed and live across windows; animations, transitions, and effects read the current reduced-motion state and disable nonessential motion immediately when enabled. |
-| Corner roundness | `corner_roundness` stores a percent of `strata-kit`'s corner radii (0–200). When omitted from `settings.toml`, it defaults to `0` (square corners) on Omarchy and `60` elsewhere; any explicitly saved value is preserved. Applied to `strata-kit::Look` before Settings opens and live across windows, dialogs, menus, and rebuilt views. Set under **Settings → Appearance → Shape**. |
+| Corner roundness | `corner_roundness` stores a percent of `strata-kit`'s corner radii (0–200). When omitted from `settings.toml`, it defaults to `0` (square corners) on Kaizian and `60` elsewhere; any explicitly saved value is preserved. Applied to `strata-kit::Look` before Settings opens and live across windows, dialogs, menus, and rebuilt views. Set under **Settings → Appearance → Shape**. |
 | Scrollbars (expand on hover, expanded width) | `scrollbar_expand_on_hover` (default `true`) and `scrollbar_hover_width` (6–24 px, default 8) widen hovered or dragged scrollbars inward from the viewport edge (using the expanded width as the hover target) without shrinking bars that are already wider. Applied to `strata-kit::Look` via `scroll.bar.hover_width` before Settings opens and live across windows, dialogs, menus, and rebuilt views. Set under **Settings → Appearance → Scrollbars**. |
 | Transparency effects | `TransparencyPreferences` under **Settings → Appearance → Transparency** controls surface transparency (`enabled`, background transparency, raised surface transparency, frosted glass backdrop blur, and unfocused window multiplier) live without restarting the window, while keeping foreground text, icons, thumbnails, selection fills, and media at full opacity. |
 | Interface font | `interface_font` stores a font family name; absent means the bundled JetBrains Mono. Applied to Rune's text system before Settings opens and live across windows, dialogs, menus, and rebuilt views while keeping explicit monospace for text, source, and command previews. Independent of text size. Choose it, or Default to restore the bundled font, under **Settings → Appearance → Text**; the picker lists installed families and filters them as you type. A family that has glyphs for only some ASCII letters, such as a logo font, would drop letters out of every word: the picker leaves it out, and a saved one is ignored in favor of the bundled font. |
-| Theme, light/dark mode/Omarchy following, Omarchy variant, text size | `strata-kit::Look` updates live when theme selection, system light/dark mode, Omarchy following or variant, text size, or element glow change. `mode = "system"` keeps `theme` as a curated light/dark family anchor. It uses the desktop portal's `org.freedesktop.appearance` `color-scheme` first (`1` dark, `2` light, `0` no preference), then GNOME's `color-scheme` (`prefer-dark` night; `default`, `prefer-light`, and unexpected values day, or light when `0` is reported without GNOME GSettings), and leaves unpaired IDs unchanged. With `mode = "system"` saved, Strata waits up to 500 ms total for the first portal result before applying its initial palette and continues probing asynchronously on timeout; other saved modes connect, subscribe to `SettingChanged`, and probe asynchronously without blocking startup. On a portal failure or timeout it falls back to GNOME GSettings when available or keeps the saved `theme` at runtime, preserving `mode = "system"` without rewriting `settings.toml` and keeping the `SettingChanged` subscription active so a late reply or portal start applies live. System and Omarchy following are exclusive. Newly saved custom themes appear in other open theme pages. |
+| Theme, light/dark mode/Kaizian following, Kaizian variant, text size | `strata-kit::Look` updates live when theme selection, system light/dark mode, Kaizian following or variant, text size, or element glow change. `mode = "system"` keeps `theme` as a curated light/dark family anchor. It uses the desktop portal's `org.freedesktop.appearance` `color-scheme` first (`1` dark, `2` light, `0` no preference), then GNOME's `color-scheme` (`prefer-dark` night; `default`, `prefer-light`, and unexpected values day, or light when `0` is reported without GNOME GSettings), and leaves unpaired IDs unchanged. With `mode = "system"` saved, Strata waits up to 500 ms total for the first portal result before applying its initial palette and continues probing asynchronously on timeout; other saved modes connect, subscribe to `SettingChanged`, and probe asynchronously without blocking startup. On a portal failure or timeout it falls back to GNOME GSettings when available or keeps the saved `theme` at runtime, preserving `mode = "system"` without rewriting `settings.toml` and keeping the `SettingChanged` subscription active so a late reply or portal start applies live. System and Kaizian following are exclusive. Newly saved custom themes appear in other open theme pages. |
 | Language | Initialized before application UI from the saved manual language or system locale priorities. The selection and Restart button synchronize across Settings windows, but the running interface keeps its startup language until a full restart. This deliberate restart-to-apply exception avoids rebuilding active browsers, dialogs, and operations. |
 | Keymap overrides | Every key dispatcher, the portal chooser included, reads the tables built from the saved overrides at press time, before Settings opens; labels that show shortcuts follow changes live across windows. See [Keymap](#keymap). Edited under **Settings → Keyboard**, one table per mode. |
 | Keybinding hints | Navigation hints and the shortcuts button bind immediately and live. When hidden, the status bar appears only while the clipboard badge or F1 reference needs it; otherwise the empty bar is hidden. |
@@ -122,18 +122,18 @@ saved whenever tabs change and validated on load.
 
 Reading the files that build the first window happens on the interface thread
 before that window shows: `settings.toml`, `folder-views.toml`, `tabs.toml`, custom
-themes, the Omarchy theme state, and the shared `gtk-3.0/bookmarks` file. These startup reads are an
+themes, the Kaizian theme state, and the shared `gtk-3.0/bookmarks` file. These startup reads are an
 exception to keeping file calls off the interface thread. Every later save goes
 through the settings writer: preferences, folder settings, the tabs session, folder
 history, recent applications, custom themes, pinned folders and custom actions. The
 source-preview syntax theme is synthesized in memory from the active palette. Open With reads recent applications on the writer
 too, so a launch that is still being recorded is listed. Every later re-read after
 another process changed a file (folder settings and default sort and size saved by
-the portal chooser, custom themes, Omarchy theme changes) is parsed on the writer
+the portal chooser, custom themes, Kaizian theme changes) is parsed on the writer
 and applied on the interface thread; the file monitors that notice those changes are
 created and released on the monitors worker that also watches open folders, and once
 each of them is live what it watches is read once more, so a change made while it was
-starting is not missed (Omarchy follows the resolved theme directory, rebinding
+starting is not missed (Kaizian follows the resolved theme directory, rebinding
 its watch when a theme symlink points elsewhere); a change of this process's own that is still being saved
 wins over an older save from elsewhere. Selection, history, the sort of
 folders that are not remembered, filter query, transient theme
@@ -153,7 +153,7 @@ A save writes only the settings this process changed or repaired at startup sinc
 its last successful save, over the file as it is on disk, so it keeps what another
 process, such as the portal chooser, wrote to the other settings, and keys this
 version does not know. Folder colors, custom icons, device labels, Send to
-destinations and Omarchy variants are merged entry by entry. If two processes change
+destinations and Kaizian variants are merged entry by entry. If two processes change
 the same setting, the later save wins. A file that cannot be read or parsed is left
 unchanged and the save fails.
 
@@ -312,18 +312,18 @@ position remain independent of interface text size. At extreme sizes on small
 logical displays, scrolling or resizing panes may be necessary. Physical
 mixed-DPI monitor transitions still need compositor-specific manual testing.
 
-## Omarchy variants
+## Kaizian variants
 
-Under **Settings → Appearance**, **Omarchy variant** sits below **Follow Omarchy**.
+Under **Settings → Appearance**, **Kaizian variant** sits below **Follow Kaizian**.
 **Lighter** keeps file columns on the theme's regular background; **Darker** (the
 default) moves them onto the darker pane color used by the sidebar, headers, and
-preview; **Contrast** strengthens readability on the Darker layout. See [Themes](themes.md#omarchy-quattro) for color behavior.
-The choice is remembered per Omarchy theme and saved under `[omarchy_variants]`
+preview; **Contrast** strengthens readability on the Darker layout. See [Themes](themes.md#kaizian-quattro) for color behavior.
+The choice is remembered per Kaizian theme and saved under `[kaizian_variants]`
 keyed by the theme name, for example `tokyo-night = "lighter"` or `"contrast"`;
 Darker is the default and is not stored. It applies at startup and live across
-windows and previews, and switching Omarchy themes restores that theme's own
+windows and previews, and switching Kaizian themes restores that theme's own
 choice. It is remembered but inactive when following is off. A legacy global
-`omarchy_variant = "high_contrast"` migrates to Contrast for the Omarchy theme
+`kaizian_variant = "high_contrast"` migrates to Contrast for the Kaizian theme
 active when Strata next starts; other legacy values are dropped, since earlier
 versions always saved one. Missing or invalid saved values fall back to Darker
 without resetting other preferences.

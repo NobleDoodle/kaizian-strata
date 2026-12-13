@@ -5,7 +5,7 @@ use super::*;
 #[test]
 fn os_release_detection_and_safe_install_commands() {
     for (release, want) in [
-        ("ID=omarchy\nID_LIKE=arch\n", Some(PackageManager::Pacman)),
+        ("ID=kaizian\nID_LIKE=arch\n", Some(PackageManager::Pacman)),
         ("ID=ubuntu\nID_LIKE=debian\n", Some(PackageManager::Apt)),
         ("ID=fedora\nID_LIKE=debian\n", Some(PackageManager::Dnf)),
         (

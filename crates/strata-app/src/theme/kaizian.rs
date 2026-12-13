@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-//! Omarchy Quattro theme state reading, staged-switch classification, and debounced directory
+//! Kaizian theme state reading, staged-switch classification, and debounced directory
 //! watching with dynamic symlink target rebinding.
 
 use std::{
@@ -16,9 +16,9 @@ use strata_core::{
     model::{LoadHandle, Location},
     storage,
 };
-use strata_desktop::settings::OmarchyVariant;
+use strata_desktop::settings::KaizianVariant;
 use strata_fs::adapters::{Watched, watch};
-use strata_kit::theme::{Theme, omarchy};
+use strata_kit::theme::{Theme, kaizian};
 
 use super::watch::DEBOUNCE;
 use crate::{App, slots::WeakLater};
@@ -27,78 +27,78 @@ use crate::{App, slots::WeakLater};
 mod tests;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub(crate) struct OmarchyState {
+pub(crate) struct KaizianState {
     pub(super) slug: String,
     pub(super) colors: String,
 }
 
-/// Classification of one disk read of `~/.local/state/omarchy/current`.
+/// Classification of one disk read of `~/.local/state/kaizian/current`.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub(crate) enum OmarchyRead {
+pub(crate) enum KaizianRead {
     /// Both `theme.name` and `theme/colors.toml` exist and parse into a valid Quattro palette.
-    Present(OmarchyState),
+    Present(KaizianState),
     /// `theme.name` still exists, but `theme/colors.toml` is momentarily missing, unreadable, or
     /// invalid (e.g. mid-write or briefly unlinked during a staged theme switch).
     TransientInvalid,
-    /// Omarchy theme state is gone (`theme.name` no longer exists).
+    /// Kaizian theme state is gone (`theme.name` no longer exists).
     Removed,
 }
 
-/// Directories the Omarchy watcher tracks for live updates.
-pub(super) struct OmarchyWatchTargets {
+/// Directories the Kaizian watcher tracks for live updates.
+pub(super) struct KaizianWatchTargets {
     pub(super) theme_directory: Option<PathBuf>,
     /// Canonical `current/theme` target plus existing ancestors of `current` up to `HOME`, so
-    /// moving, deleting, or recreating `~/.local/state/omarchy` is always observed.
+    /// moving, deleting, or recreating `~/.local/state/kaizian` is always observed.
     pub(super) directories: Vec<PathBuf>,
 }
 
-/// One disk scan of Omarchy's theme state together with the directories to watch.
-pub(super) struct OmarchySnapshot {
-    pub(super) read: OmarchyRead,
-    pub(super) targets: OmarchyWatchTargets,
+/// One disk scan of Kaizian's theme state together with the directories to watch.
+pub(super) struct KaizianSnapshot {
+    pub(super) read: KaizianRead,
+    pub(super) targets: KaizianWatchTargets,
 }
 
-pub(super) fn omarchy_state_dir() -> PathBuf {
-    crate::launch::home_directory().join(".local/state/omarchy/current")
+pub(super) fn kaizian_state_dir() -> PathBuf {
+    crate::launch::home_directory().join(".local/state/kaizian/current")
 }
 
-pub(super) fn omarchy_theme_of(state: &OmarchyState, variant: OmarchyVariant) -> Option<Theme> {
+pub(super) fn kaizian_theme_of(state: &KaizianState, variant: KaizianVariant) -> Option<Theme> {
     let mapped = match variant {
-        OmarchyVariant::Lighter => omarchy::Variant::Lighter,
-        OmarchyVariant::Darker => omarchy::Variant::Darker,
-        OmarchyVariant::Contrast => omarchy::Variant::Contrast,
+        KaizianVariant::Lighter => kaizian::Variant::Lighter,
+        KaizianVariant::Darker => kaizian::Variant::Darker,
+        KaizianVariant::Contrast => kaizian::Variant::Contrast,
     };
-    omarchy::theme(&state.slug, &state.colors, mapped)
+    kaizian::theme(&state.slug, &state.colors, mapped)
 }
 
-pub(super) fn read_omarchy_state(state_dir: &Path) -> OmarchyRead {
+pub(super) fn read_kaizian_state(state_dir: &Path) -> KaizianRead {
     let name_path = state_dir.join("theme.name");
     let Ok(raw_slug) = fs::read_to_string(&name_path) else {
         return if name_path.is_file() {
-            OmarchyRead::TransientInvalid
+            KaizianRead::TransientInvalid
         } else {
-            OmarchyRead::Removed
+            KaizianRead::Removed
         };
     };
     let slug = raw_slug.trim();
     if slug.is_empty() {
-        return OmarchyRead::TransientInvalid;
+        return KaizianRead::TransientInvalid;
     }
     let Ok(colors) = fs::read_to_string(state_dir.join("theme/colors.toml")) else {
-        return OmarchyRead::TransientInvalid;
+        return KaizianRead::TransientInvalid;
     };
-    let state = OmarchyState {
+    let state = KaizianState {
         slug: slug.to_owned(),
         colors,
     };
-    if omarchy_theme_of(&state, OmarchyVariant::default()).is_some() {
-        OmarchyRead::Present(state)
+    if kaizian_theme_of(&state, KaizianVariant::default()).is_some() {
+        KaizianRead::Present(state)
     } else {
-        OmarchyRead::TransientInvalid
+        KaizianRead::TransientInvalid
     }
 }
 
-pub(super) fn read_omarchy_snapshot(state_dir: &Path, home_dir: &Path) -> OmarchySnapshot {
+pub(super) fn read_kaizian_snapshot(state_dir: &Path, home_dir: &Path) -> KaizianSnapshot {
     let theme_directory = fs::canonicalize(state_dir.join("theme"))
         .ok()
         .filter(|path| path.is_dir());
@@ -120,16 +120,16 @@ pub(super) fn read_omarchy_snapshot(state_dir: &Path, home_dir: &Path) -> Omarch
             directories.push(path.to_path_buf());
         }
     }
-    OmarchySnapshot {
-        read: read_omarchy_state(state_dir),
-        targets: OmarchyWatchTargets {
+    KaizianSnapshot {
+        read: read_kaizian_state(state_dir),
+        targets: KaizianWatchTargets {
             theme_directory,
             directories,
         },
     }
 }
 
-pub(super) fn is_omarchy_theme_event(state_dir: &Path, file: &gio::File) -> bool {
+pub(super) fn is_kaizian_theme_event(state_dir: &Path, file: &gio::File) -> bool {
     file.path().is_some_and(|path| {
         state_dir.starts_with(&path)
             || path == state_dir.join("theme")
@@ -157,17 +157,17 @@ struct WatcherInner {
     reload_count: Cell<usize>,
 }
 
-/// Watches Omarchy's canonical `current/theme` target directory and state ancestors with a 75 ms
+/// Watches Kaizian's canonical `current/theme` target directory and state ancestors with a 75 ms
 /// debounce, rebinding whenever `current/theme` moves and cleaning up timers/monitors on drop.
-pub(super) struct OmarchyWatcher {
+pub(super) struct KaizianWatcher {
     inner: Rc<WatcherInner>,
 }
 
-impl OmarchyWatcher {
+impl KaizianWatcher {
     pub(super) fn new(
         state_dir: PathBuf,
         home_dir: PathBuf,
-        targets: OmarchyWatchTargets,
+        targets: KaizianWatchTargets,
         later: WeakLater<App>,
     ) -> Self {
         let inner = Rc::new(WatcherInner {
@@ -187,7 +187,7 @@ impl OmarchyWatcher {
 
     /// Rebinds monitors after a synchronous reload and invalidates any stale in-flight reads.
     #[cfg(test)]
-    pub(super) fn sync_watches(&self, targets: OmarchyWatchTargets) {
+    pub(super) fn sync_watches(&self, targets: KaizianWatchTargets) {
         self.inner
             .generation
             .set(self.inner.generation.get().wrapping_add(1));
@@ -226,7 +226,7 @@ impl OmarchyWatcher {
     }
 }
 
-impl Drop for OmarchyWatcher {
+impl Drop for KaizianWatcher {
     fn drop(&mut self) {
         if let Some(source) = self.inner.pending_refresh.borrow_mut().take() {
             source.remove();
@@ -292,7 +292,7 @@ fn is_relevant_event(
     other_file: Option<&gio::File>,
 ) -> bool {
     let matches = |candidate: &gio::File| {
-        is_omarchy_theme_event(&inner.state_dir, candidate)
+        is_kaizian_theme_event(&inner.state_dir, candidate)
             || inner.theme_directory.borrow().as_ref().is_some_and(|dir| {
                 candidate
                     .path()
@@ -324,7 +324,7 @@ fn trigger_reload(inner: &Rc<WatcherInner>) {
     let home_dir = inner.home_dir.clone();
     let weak_inner = Rc::downgrade(inner);
     let weak_later = inner.later.clone();
-    let loaded = storage::writer::run(move || read_omarchy_snapshot(&state_dir, &home_dir));
+    let loaded = storage::writer::run(move || read_kaizian_snapshot(&state_dir, &home_dir));
     glib::MainContext::default().spawn_local(async move {
         let Ok(snapshot) = loaded.await else {
             return;
@@ -353,7 +353,7 @@ fn trigger_reload(inner: &Rc<WatcherInner>) {
             {
                 return false;
             }
-            if crate::shell::adopt_omarchy(app, snapshot.read) {
+            if crate::shell::adopt_kaizian(app, snapshot.read) {
                 crate::shell::follow_look_tx(app, tx);
                 return true;
             }

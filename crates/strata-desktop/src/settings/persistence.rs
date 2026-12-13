@@ -69,7 +69,7 @@ pub type SettingKey = (String, Option<String>);
 
 /// Maps whose entries are merged one by one, so entries another process added survive.
 const ENTRY_MERGED_SETTINGS: [&str; 5] = [
-    "omarchy_variants",
+    "kaizian_variants",
     "folder_colors",
     "custom_icons",
     "send_to_recent_destinations",

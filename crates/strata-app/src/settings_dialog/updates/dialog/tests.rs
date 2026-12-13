@@ -461,14 +461,14 @@ fn package_managed_methods_and_channel_withdrawal_update_actions_live() {
             let attempts = Arc::new(AtomicUsize::new(0));
             let ah = Arc::clone(&attempts);
             host.app_mut().settings_dialog.updates.managed_launch_hook = Some(Rc::new(move |m| {
-                assert_eq!(m, UpdateMethod::Omarchy);
+                assert_eq!(m, UpdateMethod::Kaizian);
                 if ah.fetch_add(1, Ordering::SeqCst) == 0 {
                     Err("No terminal".into())
                 } else {
                     Ok("ok".into())
                 }
             }));
-            open_simple(&mut host, "9.5.0", UpdateMethod::Omarchy);
+            open_simple(&mut host, "9.5.0", UpdateMethod::Kaizian);
             click(&mut host, PRIMARY_KEY);
             assert!(
                 host.app().settings_dialog.updates.dialog_open()
@@ -510,7 +510,7 @@ fn package_managed_methods_and_channel_withdrawal_update_actions_live() {
             for (method, ready) in [
                 (UpdateMethod::InPlace, "Download update"),
                 (UpdateMethod::Aur, "View on AUR"),
-                (UpdateMethod::Omarchy, "Open Omarchy Update"),
+                (UpdateMethod::Kaizian, "Open Kaizian Update"),
             ] {
                 host.runtime().update(|a, _| {
                     shell::saved(a).change(|s| _ = s.set_release_channel(Channel::Preview))

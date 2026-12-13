@@ -14,7 +14,7 @@ and [performance-baseline.md](performance-baseline.md).
 
 Allow users to dial the transparency of Strata's window background surfaces live — without
 washing out text, file icons, thumbnails, selection highlights, or image/video previews — so
-translucent themes and compositors with native backdrop blur (such as Hyprland on Omarchy)
+translucent themes and compositors with native backdrop blur (such as Hyprland on Kaizian)
 look sharp and readable.
 
 ### How it fits Rune

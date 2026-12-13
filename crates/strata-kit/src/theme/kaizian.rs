@@ -9,7 +9,7 @@ use super::syntax::{Palette, resolve_over};
 #[cfg(test)]
 mod tests;
 
-/// Strata's "Omarchy variant" setting.
+/// Strata's "Kaizian variant" setting.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub enum Variant {
     /// File columns on `background`; the sidebar, headers and preview on `dark_background`.
@@ -86,7 +86,7 @@ pub fn theme(name: &str, colors_toml: &str, variant: Variant) -> Option<Theme> {
         id: id.to_owned(),
         name: title_case(id),
         colors,
-        source: Source::Omarchy,
+        source: Source::Kaizian,
     })
 }
 

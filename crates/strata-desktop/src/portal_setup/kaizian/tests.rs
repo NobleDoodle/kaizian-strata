@@ -3,7 +3,7 @@
 use super::*;
 
 fn installed(major: u8) -> String {
-    let installer = include_str!("../../../../../install.sh");
+    let installer = include_str!("bindings-fixture.txt");
     let prefix = if major == 4 { "--" } else { "#" };
     let (start, end) = (
         format!("{prefix} strata-installer: file-manager start"),
@@ -29,7 +29,7 @@ fn install_restore_validation_version_selection_and_rollback() {
                 && restored.starts_with("unrelated-before\n")
                 && restored.ends_with("\nunrelated-after\n")
                 && restored.matches("nautilus --new-window").count() == 2
-                && restored.contains("$(omarchy-cmd-terminal-cwd)")
+                && restored.contains("$(kaizian-cmd-terminal-cwd)")
         );
         assert_eq!(restored_bindings(&restored, major).expect("ok"), None);
 
@@ -65,7 +65,7 @@ fn install_restore_validation_version_selection_and_rollback() {
     for (v, want) in [
         ("3.1.0", Some(3)),
         ("4.0.0", Some(4)),
-        ("Omarchy v4.0.0\n", Some(4)),
+        ("Kaizian v4.0.0\n", Some(4)),
         ("5.0", None),
         ("", None),
         ("13.0", None),

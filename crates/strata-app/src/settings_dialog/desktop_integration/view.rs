@@ -16,8 +16,8 @@ use crate::{
     settings_dialog::controls::{DialogButton, PageCtx, dialog_button, group_card, row_pad},
 };
 
-const PORTAL_DESCRIPTION: &str = "Use Strata for Open and Save dialogs, opening folders, and Reveal in File Manager. On Omarchy, this also sets file-manager keyboard shortcuts. Close open file dialogs before changing setup.";
-const UDISKIE_DESCRIPTION: &str = "When you plug in an encrypted drive, open Strata with the password prompt instead of udiskie's dialog. On Omarchy this edits `~/.config/udiskie/config.yml` and restarts udiskie.";
+const PORTAL_DESCRIPTION: &str = "Use Strata for Open and Save dialogs, opening folders, and Reveal in File Manager. On Kaizian, this also sets file-manager keyboard shortcuts. Close open file dialogs before changing setup.";
+const UDISKIE_DESCRIPTION: &str = "When you plug in an encrypted drive, open Strata with the password prompt instead of udiskie's dialog. On Kaizian this edits `~/.config/udiskie/config.yml` and restarts udiskie.";
 
 struct ActionButton {
     key: &'static str,

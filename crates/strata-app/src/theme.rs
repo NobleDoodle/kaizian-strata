@@ -19,14 +19,14 @@ use strata_kit::{
 use crate::{App, interface_font, settings::Saved, slots::Later};
 
 pub(crate) mod custom;
-mod omarchy;
+mod kaizian;
 mod overrides;
 mod system_appearance;
 mod watch;
 
-pub(crate) use omarchy::OmarchyRead;
-use omarchy::{
-    OmarchyState, OmarchyWatcher, omarchy_state_dir, omarchy_theme_of, read_omarchy_snapshot,
+pub(crate) use kaizian::KaizianRead;
+use kaizian::{
+    KaizianState, KaizianWatcher, kaizian_state_dir, kaizian_theme_of, read_kaizian_snapshot,
 };
 use overrides::OverridesWatcher;
 pub(crate) use overrides::{OverridesSnapshot, schedule_legacy_stylesheet_notice};
@@ -83,23 +83,23 @@ const SYSTEM_THEME_PAIRS: &[(&str, &str)] = &[
     ("tomorrow-night", "tomorrow"),
 ];
 
-/// Outcome of applying an [`OmarchyRead`] snapshot to [`ThemeEngine`].
+/// Outcome of applying an [`KaizianRead`] snapshot to [`ThemeEngine`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) enum OmarchyAdoption {
+pub(crate) enum KaizianAdoption {
     /// No visible or preference state changed.
     Unchanged,
-    /// Omarchy palette or availability changed; callers should update Look / UI.
+    /// Kaizian palette or availability changed; callers should update Look / UI.
     Changed,
-    /// Omarchy disappeared while `mode == "omarchy"`; callers should clear editor preview
+    /// Kaizian disappeared while `mode == "kaizian"`; callers should clear editor preview
     /// tracking, clear shared preview, persist `mode = "theme"`, and update Look / UI.
     RemovedWhileFollowing,
 }
 
-/// Holds the loaded theme catalog, user overrides, Omarchy state, and desktop light/dark monitor
+/// Holds the loaded theme catalog, user overrides, Kaizian state, and desktop light/dark monitor
 /// for the window.
 pub(crate) struct ThemeEngine {
     library: Library,
-    omarchy: Option<OmarchyState>,
+    kaizian: Option<KaizianState>,
     overrides: Overrides,
     overrides_read_failed: bool,
     system: SystemAppearance,
@@ -109,7 +109,7 @@ pub(crate) struct ThemeEngine {
     animations_override: Option<bool>,
     _system_guard: SystemAppearanceGuard,
     custom_watch: CustomThemeWatcher,
-    _omarchy_watch: OmarchyWatcher,
+    _kaizian_watch: KaizianWatcher,
     _overrides_watch: OverridesWatcher,
 }
 
@@ -167,34 +167,34 @@ impl ThemeEngine {
         let snapshot = watch::read_custom_themes_in(&directory);
         watch::emit_warnings(&snapshot.warnings);
         let library = Library::new(snapshot.themes);
-        let omarchy_dir = omarchy_state_dir();
+        let kaizian_dir = kaizian_state_dir();
         let home_dir = crate::launch::home_directory();
-        let omarchy_snapshot = read_omarchy_snapshot(&omarchy_dir, &home_dir);
-        let mut omarchy = match omarchy_snapshot.read {
-            OmarchyRead::Present(state) => Some(state),
-            OmarchyRead::TransientInvalid | OmarchyRead::Removed => None,
+        let kaizian_snapshot = read_kaizian_snapshot(&kaizian_dir, &home_dir);
+        let mut kaizian = match kaizian_snapshot.read {
+            KaizianRead::Present(state) => Some(state),
+            KaizianRead::TransientInvalid | KaizianRead::Removed => None,
         };
-        if let Some(state) = &mut omarchy {
+        if let Some(state) = &mut kaizian {
             state.slug =
-                settings.mutate_in_place(|prefs| prefs.migrate_active_omarchy_theme(&state.slug));
+                settings.mutate_in_place(|prefs| prefs.migrate_active_kaizian_theme(&state.slug));
         }
         let available = ThemeAvailability {
-            omarchy: omarchy.is_some(),
+            kaizian: kaizian.is_some(),
             settings_file_exists: settings_path().exists(),
         };
         settings.normalize_themes(|id| library.get(id).is_some(), available);
         let (system, system_guard) = settings.system_appearance(later.downgrade(), async_only);
         let custom_watch = CustomThemeWatcher::new(directory, later.downgrade());
-        let omarchy_watch = OmarchyWatcher::new(
-            omarchy_dir,
+        let kaizian_watch = KaizianWatcher::new(
+            kaizian_dir,
             home_dir,
-            omarchy_snapshot.targets,
+            kaizian_snapshot.targets,
             later.downgrade(),
         );
         let overrides_watch = OverridesWatcher::new(overrides_file, later.downgrade());
         Self {
             library,
-            omarchy,
+            kaizian,
             overrides,
             overrides_read_failed,
             system,
@@ -204,7 +204,7 @@ impl ThemeEngine {
             animations_override: None,
             _system_guard: system_guard,
             custom_watch,
-            _omarchy_watch: omarchy_watch,
+            _kaizian_watch: kaizian_watch,
             _overrides_watch: overrides_watch,
         }
     }
@@ -259,28 +259,28 @@ impl ThemeEngine {
     }
 
     #[cfg(test)]
-    pub(crate) fn omarchy_reload_count(&self) -> usize {
-        self._omarchy_watch.reload_count()
+    pub(crate) fn kaizian_reload_count(&self) -> usize {
+        self._kaizian_watch.reload_count()
     }
 
     #[cfg(test)]
-    pub(crate) fn has_pending_omarchy_refresh(&self) -> bool {
-        self._omarchy_watch.has_pending_refresh()
+    pub(crate) fn has_pending_kaizian_refresh(&self) -> bool {
+        self._kaizian_watch.has_pending_refresh()
     }
 
     #[cfg(test)]
-    pub(crate) fn watched_omarchy_directories(&self) -> Vec<PathBuf> {
-        self._omarchy_watch.watched_directories()
+    pub(crate) fn watched_kaizian_directories(&self) -> Vec<PathBuf> {
+        self._kaizian_watch.watched_directories()
     }
 
     #[cfg(test)]
-    pub(crate) fn watched_omarchy_theme_directory(&self) -> Option<PathBuf> {
-        self._omarchy_watch.watched_theme_directory()
+    pub(crate) fn watched_kaizian_theme_directory(&self) -> Option<PathBuf> {
+        self._kaizian_watch.watched_theme_directory()
     }
 
     #[cfg(test)]
-    pub(crate) fn all_omarchy_watches_live(&self) -> bool {
-        self._omarchy_watch.all_watches_live()
+    pub(crate) fn all_kaizian_watches_live(&self) -> bool {
+        self._kaizian_watch.all_watches_live()
     }
 
     #[cfg(test)]
@@ -337,12 +337,12 @@ impl ThemeEngine {
         &self.system
     }
 
-    pub(crate) fn omarchy_available(&self) -> bool {
-        self.omarchy.is_some()
+    pub(crate) fn kaizian_available(&self) -> bool {
+        self.kaizian.is_some()
     }
 
-    pub(crate) fn active_omarchy_slug(&self) -> Option<&str> {
-        self.omarchy.as_ref().map(|state| state.slug.as_str())
+    pub(crate) fn active_kaizian_slug(&self) -> Option<&str> {
+        self.kaizian.as_ref().map(|state| state.slug.as_str())
     }
 
     /// Overrides the detected light/dark polarity for headless/QA environment control.
@@ -379,12 +379,12 @@ impl ThemeEngine {
         }
     }
 
-    fn omarchy_theme(&self, saved: &Preferences) -> Option<Theme> {
-        if self.system_dark_override().is_some() || saved.mode != "omarchy" {
+    fn kaizian_theme(&self, saved: &Preferences) -> Option<Theme> {
+        if self.system_dark_override().is_some() || saved.mode != "kaizian" {
             return None;
         }
-        let state = self.omarchy.as_ref()?;
-        omarchy_theme_of(state, saved.omarchy_variant(Some(&state.slug)))
+        let state = self.kaizian.as_ref()?;
+        kaizian_theme_of(state, saved.kaizian_variant(Some(&state.slug)))
     }
 
     pub(crate) fn resolved_theme(&self, saved: &Preferences) -> Theme {
@@ -401,7 +401,7 @@ impl ThemeEngine {
             };
             return self.library.resolve(Some(fallback)).clone();
         }
-        if let Some(theme) = self.omarchy_theme(saved) {
+        if let Some(theme) = self.kaizian_theme(saved) {
             return theme;
         }
         let selected = if saved.mode == "system"
@@ -416,7 +416,7 @@ impl ThemeEngine {
 
     pub(crate) fn build_look(&self, saved: &Preferences, ctx: LookContext<'_>) -> Look {
         let theme = self
-            .omarchy_theme(saved)
+            .kaizian_theme(saved)
             .or_else(|| ctx.preview.cloned())
             .unwrap_or_else(|| self.resolved_theme(saved));
         let dark_bg = theme.dark_background();
@@ -550,38 +550,38 @@ impl ThemeEngine {
     }
 
     #[cfg(test)]
-    pub(crate) fn reload_omarchy(&mut self, settings: &mut Saved) -> OmarchyAdoption {
+    pub(crate) fn reload_kaizian(&mut self, settings: &mut Saved) -> KaizianAdoption {
         let snapshot =
-            read_omarchy_snapshot(&omarchy_state_dir(), &crate::launch::home_directory());
-        self._omarchy_watch.sync_watches(snapshot.targets);
-        self.adopt_omarchy(settings, snapshot.read)
+            read_kaizian_snapshot(&kaizian_state_dir(), &crate::launch::home_directory());
+        self._kaizian_watch.sync_watches(snapshot.targets);
+        self.adopt_kaizian(settings, snapshot.read)
     }
 
-    pub(crate) fn adopt_omarchy(
+    pub(crate) fn adopt_kaizian(
         &mut self,
         settings: &mut Saved,
-        read: OmarchyRead,
-    ) -> OmarchyAdoption {
+        read: KaizianRead,
+    ) -> KaizianAdoption {
         match read {
-            OmarchyRead::Present(mut state) => {
+            KaizianRead::Present(mut state) => {
                 state.slug = settings
-                    .mutate_in_place(|prefs| prefs.migrate_active_omarchy_theme(&state.slug));
-                if self.omarchy.as_ref() == Some(&state) {
-                    return OmarchyAdoption::Unchanged;
+                    .mutate_in_place(|prefs| prefs.migrate_active_kaizian_theme(&state.slug));
+                if self.kaizian.as_ref() == Some(&state) {
+                    return KaizianAdoption::Unchanged;
                 }
-                self.omarchy = Some(state);
-                OmarchyAdoption::Changed
+                self.kaizian = Some(state);
+                KaizianAdoption::Changed
             }
-            OmarchyRead::TransientInvalid => OmarchyAdoption::Unchanged,
-            OmarchyRead::Removed => {
-                let was_available = self.omarchy.take().is_some();
-                if settings.live_mode_is_omarchy() {
-                    return OmarchyAdoption::RemovedWhileFollowing;
+            KaizianRead::TransientInvalid => KaizianAdoption::Unchanged,
+            KaizianRead::Removed => {
+                let was_available = self.kaizian.take().is_some();
+                if settings.live_mode_is_kaizian() {
+                    return KaizianAdoption::RemovedWhileFollowing;
                 }
                 if was_available {
-                    OmarchyAdoption::Changed
+                    KaizianAdoption::Changed
                 } else {
-                    OmarchyAdoption::Unchanged
+                    KaizianAdoption::Unchanged
                 }
             }
         }

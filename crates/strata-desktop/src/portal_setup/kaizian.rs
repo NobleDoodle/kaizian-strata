@@ -77,11 +77,11 @@ fn installed_bindings(original: &str, major: u8, executable: &Path) -> Result<St
     let end = format!("{prefix} strata-installer: file-manager end");
     let commands = if major == 4 {
         format!(
-            "hl.unbind(\"SUPER + SHIFT + F\")\nhl.unbind(\"SUPER + ALT + SHIFT + F\")\no.bind(\"SUPER + SHIFT + F\", \"File manager\", {{ launch = \"{executable}\" }})\no.bind(\"SUPER + ALT + SHIFT + F\", \"File manager (cwd)\",\n  \"uwsm-app -- {executable} \\\"$(omarchy-cmd-terminal-cwd)\\\"\")"
+            "hl.unbind(\"SUPER + SHIFT + F\")\nhl.unbind(\"SUPER + ALT + SHIFT + F\")\no.bind(\"SUPER + SHIFT + F\", \"File manager\", {{ launch = \"{executable}\" }})\no.bind(\"SUPER + ALT + SHIFT + F\", \"File manager (cwd)\",\n  \"uwsm-app -- {executable} \\\"$(kaizian-cmd-terminal-cwd)\\\"\")"
         )
     } else {
         format!(
-            "unbind = SUPER SHIFT, F\nunbind = SUPER ALT SHIFT, F\nbindd = SUPER SHIFT, F, File manager, exec, uwsm-app -- {executable}\nbindd = SUPER ALT SHIFT, F, File manager (cwd), exec, uwsm-app -- {executable} \"$(omarchy-cmd-terminal-cwd)\""
+            "unbind = SUPER SHIFT, F\nunbind = SUPER ALT SHIFT, F\nbindd = SUPER SHIFT, F, File manager, exec, uwsm-app -- {executable}\nbindd = SUPER ALT SHIFT, F, File manager (cwd), exec, uwsm-app -- {executable} \"$(kaizian-cmd-terminal-cwd)\""
         )
     };
     let block = format!("{start}\n{commands}\n{end}");
@@ -120,21 +120,21 @@ pub(super) fn restore(context: &SetupContext) -> Result<(), String> {
     replace_bindings(&path, &original, &updated, reload)
 }
 
-pub fn omarchy_is_present() -> bool {
+pub fn kaizian_is_present() -> bool {
     detected_major().is_some()
 }
 
 fn detected_major() -> Option<u8> {
-    if let Ok(mut command) = crate::trusted_command::command("omarchy")
+    if let Ok(mut command) = crate::trusted_command::command("kaizian")
         && let Ok(output) = command.arg("version").output()
         && output.status.success()
         && let Some(major) = major_version(&String::from_utf8_lossy(&output.stdout))
     {
         return Some(major);
     }
-    let mut paths = vec![PathBuf::from("/usr/share/omarchy/version")];
+    let mut paths = vec![PathBuf::from("/usr/share/kaizian/version")];
     if let Some(home) = env::var_os("HOME") {
-        paths.push(PathBuf::from(home).join(".local/share/omarchy/version"));
+        paths.push(PathBuf::from(home).join(".local/share/kaizian/version"));
     }
     paths.into_iter().find_map(|path| {
         fs::read_to_string(path)
@@ -144,7 +144,7 @@ fn detected_major() -> Option<u8> {
 }
 
 fn major_version(text: &str) -> Option<u8> {
-    let version = text.trim().strip_prefix("Omarchy ").unwrap_or(text.trim());
+    let version = text.trim().strip_prefix("Kaizian ").unwrap_or(text.trim());
     match version.trim_start_matches('v').split('.').next()? {
         "3" => Some(3),
         "4" => Some(4),
@@ -187,7 +187,7 @@ fn restored_bindings(original: &str, major: u8) -> Result<Option<String>, String
             && lines[2].ends_with("strata\" })")
             && lines[3] == "o.bind(\"SUPER + ALT + SHIFT + F\", \"File manager (cwd)\","
             && lines[4].starts_with("\"uwsm-app -- ")
-            && lines[4].ends_with("strata \\\"$(omarchy-cmd-terminal-cwd)\\\"\")")
+            && lines[4].ends_with("strata \\\"$(kaizian-cmd-terminal-cwd)\\\"\")")
     } else {
         lines.len() == 4
             && lines[0] == "unbind = SUPER SHIFT, F"
@@ -196,7 +196,7 @@ fn restored_bindings(original: &str, major: u8) -> Result<Option<String>, String
             && lines[2].ends_with("strata")
             && lines[3]
                 .starts_with("bindd = SUPER ALT SHIFT, F, File manager (cwd), exec, uwsm-app -- ")
-            && lines[3].ends_with("strata \"$(omarchy-cmd-terminal-cwd)\"")
+            && lines[3].ends_with("strata \"$(kaizian-cmd-terminal-cwd)\"")
     };
     if !recognized {
         return Err(crate::i18n::tr(
@@ -204,9 +204,9 @@ fn restored_bindings(original: &str, major: u8) -> Result<Option<String>, String
         ));
     }
     let replacement = if major == 4 {
-        "hl.unbind(\"SUPER + SHIFT + F\")\nhl.unbind(\"SUPER + ALT + SHIFT + F\")\no.bind(\"SUPER + SHIFT + F\", \"File manager\", { launch = \"nautilus --new-window\" })\no.bind(\"SUPER + ALT + SHIFT + F\", \"File manager (cwd)\",\n  \"uwsm-app -- nautilus --new-window \\\"$(omarchy-cmd-terminal-cwd)\\\"\")"
+        "hl.unbind(\"SUPER + SHIFT + F\")\nhl.unbind(\"SUPER + ALT + SHIFT + F\")\no.bind(\"SUPER + SHIFT + F\", \"File manager\", { launch = \"nautilus --new-window\" })\no.bind(\"SUPER + ALT + SHIFT + F\", \"File manager (cwd)\",\n  \"uwsm-app -- nautilus --new-window \\\"$(kaizian-cmd-terminal-cwd)\\\"\")"
     } else {
-        "unbind = SUPER SHIFT, F\nunbind = SUPER ALT SHIFT, F\nbindd = SUPER SHIFT, F, File manager, exec, uwsm-app -- nautilus --new-window\nbindd = SUPER ALT SHIFT, F, File manager (cwd), exec, uwsm-app -- nautilus --new-window \"$(omarchy-cmd-terminal-cwd)\""
+        "unbind = SUPER SHIFT, F\nunbind = SUPER ALT SHIFT, F\nbindd = SUPER SHIFT, F, File manager, exec, uwsm-app -- nautilus --new-window\nbindd = SUPER ALT SHIFT, F, File manager (cwd), exec, uwsm-app -- nautilus --new-window \"$(kaizian-cmd-terminal-cwd)\""
     };
     Ok(Some(format!(
         "{}{replacement}{}",

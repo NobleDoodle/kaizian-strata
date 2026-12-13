@@ -4,7 +4,7 @@ Measured on 2026-11-21 (baseline) and 2026-11-22 (post-optimization) on the Rune
 
 ## Environment and fixture
 
-- **Hardware / OS:** Intel Core Ultra 9 285K (24 cores), Linux `7.2.15-1-omarchy`.
+- **Hardware / OS:** Intel Core Ultra 9 285K (24 cores), Linux `7.2.15-1-kaizian`.
 - **Fixture:** One local directory containing **99,998** image files (`.jpg`, `.JPG`, `.jpeg`,
   `.png`, `.webp`) and **0** folders, warm filesystem page cache, empty thumbnail cache.
 - **Settings:** `sort_key = "name"`, `sort_direction = "ascending"`, `folders_first = true`,

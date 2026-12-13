@@ -10,7 +10,7 @@ The saved `theme` remains the family anchor. The effective selection can therefo
 
 Curated pairs cover Atelier Cave, Dune, Forest, Heath, Lakeside and Seaside; Ayu; Catppuccin Mocha/Latte; Classic; Everforest Hard and Soft/Medium; Flexoki; GitHub default and high contrast; Google; Grayscale; Gruvbox Hard and Material Medium; Horizon; Material Darker/Lighter; Neovim; Nord; One; Oxocarbon; PaperColor; Rosé Pine/Dawn; Solarized; and Tomorrow/Night.
 
-The serialized theme `mode` accepts `"theme"`, `"system"`, and `"omarchy"`. If that schema or key is unavailable, Strata hides the switch and repairs a saved `"system"` mode to `"theme"` at startup. Light/dark mode following and Omarchy following are mutually exclusive.
+The serialized theme `mode` accepts `"theme"`, `"system"`, and `"kaizian"`. If that schema or key is unavailable, Strata hides the switch and repairs a saved `"system"` mode to `"theme"` at startup. Light/dark mode following and Kaizian following are mutually exclusive.
 
 Tinted Base16 entries map colors to Strata tokens as follows: `base00` to background, `base01` to surface, `base05` to text, `base0D` to accent, `base08` to danger, `base02` to muted and highlight, `base03` to border, and `base04` to dim text. A few bundled entries override the mapped foreground values so body text stays readable: text is at least 4.5:1 on background and 3:1 on surface; the catalog comments each override next to the value. Where the upstream dim text is also unreadable, loading the bundled theme lifts it to the same floors, stopping as soon as they are met so it stays dimmer than text. Source revision and licensing details are recorded in [`THIRD_PARTY_LICENSES.md`](../THIRD_PARTY_LICENSES.md).
 
@@ -25,7 +25,7 @@ Strata draws its entire interface with Rune and `strata-kit::Look` tokens rather
 
 ## Token overrides
 
-`strata-app` currently applies built-in and custom themes, system light/dark mode, Omarchy following, and **Settings → Appearance** controls (corner roundness, density, text size, element glow, and surface transparency).
+`strata-app` currently applies built-in and custom themes, system light/dark mode, Kaizian following, and **Settings → Appearance** controls (corner roundness, density, text size, element glow, and surface transparency).
 
 At the kit layer, `crates/strata-kit/src/overrides/` implements `overrides.toml` parsing and token application onto `strata-kit::Look` (documented in `crates/strata-kit/src/overrides/MIGRATION.md`). `strata-app` loads and applies `~/.config/strata/overrides.toml` on top of the resolved look, and watches it (including resolved symlink targets and missing config ancestors) with a 75 ms debounce, logging warnings on invalid rules while preserving partial apply and resetting cleanly on deletion. Strata no longer reads `~/.config/strata/style.css`; while that file exists in its config directory, Strata shows a startup notice saying so and leaves the file unchanged. Override diagnostics in **Settings → Appearance** are not yet wired.
 
@@ -133,7 +133,7 @@ From then on, every matugen run recolors open windows. Shells that run user matu
 
 ## Syntax colors
 
-All 95 bundled themes include explicit code-preview palettes. Tinted Base16 palettes map `base0E` to keywords, `base0B` to strings, `base09` to constants, `base0A` to types, and `base0C` to preprocessor directives. Catppuccin and Tokyo Night use the pinned `catppuccin-mocha` and `tokyo-night-dark` syntax palettes; Azure Glow and Omarchy Light have original curated palettes.
+All 95 bundled themes include explicit code-preview palettes. Tinted Base16 palettes map `base0E` to keywords, `base0B` to strings, `base09` to constants, `base0A` to types, and `base0C` to preprocessor directives. Catppuccin and Tokyo Night use the pinned `catppuccin-mocha` and `tokyo-night-dark` syntax palettes; Azure Glow and Kaizian Light have original curated palettes.
 
 Under **Settings → Appearance → Add theme**, the syntax color pickers start with the selected theme's colors. Each picker previews changes immediately in open code previews; Cancel restores the selected theme, and Add theme saves all five syntax colors with the interface palette. Closing Settings by any route (Escape, Close settings, a click outside it, or closing the window) discards an unsaved preview the same way. Opening the editor again starts from the selected theme's colors. Changing text size or glow while previewing keeps the preview until it is cancelled or saved. **Dim text / comments** controls comments as well as dim interface text. Markdown headings continue to use the accent color.
 
@@ -153,18 +153,18 @@ Recognized source languages keep incremental background `syntect` syntax highlig
 
 These fields accept hex (`#rrggbb` / `#rrggbbaa`) and standard CSS color formats. Omitted fields retain the previous accent/text-derived colors, so existing files remain valid. The editor initializes omitted fields from those derived colors when creating a theme. Invalid colors cause a custom file to be excluded at startup. Preview schemes canonicalize colors to opaque `#rrggbb`.
 
-## Omarchy Quattro
+## Kaizian
 
-On Omarchy Quattro, Strata detects the active theme from:
+On Kaizian, Strata detects the active theme from:
 
 ```text
-~/.local/state/omarchy/current/theme.name
-~/.local/state/omarchy/current/theme/colors.toml
+~/.local/state/kaizian/current/theme.name
+~/.local/state/kaizian/current/theme/colors.toml
 ```
 
-The application maps Quattro's `background`, `dark_background`, `lighter_background`, `foreground`, `accent`, `selection`, and `muted` values into its semantic tokens: the window uses `background` unchanged, panes and headers use `dark_background`, hover surfaces use `lighter_background`, and borders use `muted`. Missing optional values are derived from `background` and `foreground`; ANSI `color8` is not used, because its meaning varies between themes. Strata monitors the current-theme state for changes, including edits to `colors.toml`. It defaults to following Omarchy on first launch.
+The application maps Quattro's `background`, `dark_background`, `lighter_background`, `foreground`, `accent`, `selection`, and `muted` values into its semantic tokens: the window uses `background` unchanged, panes and headers use `dark_background`, hover surfaces use `lighter_background`, and borders use `muted`. Missing optional values are derived from `background` and `foreground`; ANSI `color8` is not used, because its meaning varies between themes. Strata monitors the current-theme state for changes, including edits to `colors.toml`. It defaults to following Kaizian on first launch.
 
-Under **Settings → Appearance → Follow Omarchy**, **Omarchy variant** offers:
+Under **Settings → Appearance → Follow Kaizian**, **Kaizian variant** offers:
 
 - **Lighter**: the mapping above. File columns use `background`; the sidebar, headers, and preview use `dark_background`.
 - **Darker** (default): file columns move onto `dark_background`, so the whole window, including the sidebar, headers, and preview, uses the darker color.
@@ -172,8 +172,8 @@ Under **Settings → Appearance → Follow Omarchy**, **Omarchy variant** offers
 
 Lighter and Darker use the theme's colors as authored; Darker only changes which surface each area uses. Contrast keeps the theme's surfaces and selection and raises text to 7:1, dim text, accents, and errors to 4.5:1, and borders to 3:1 against the window, pane, hover, and selection surfaces, adapting preview syntax colors to 4.5:1. A mid-tone surface is darkened or lightened only when no foreground could reach the text target on it. These are semantic-token targets, not a guarantee for every composited or disabled widget state.
 
-The choice is remembered separately for each Omarchy theme, saved under `[omarchy_variants]` in Strata's `settings.toml` keyed by theme name (for example `tokyo-night = "lighter"`). It applies before Settings opens and live across windows, menus, dialogs, icons, and previews. Switching Omarchy themes restores the variant last chosen for that theme, or Darker for a theme without one. Turning off Follow Omarchy disables the selector but remembers its value; bundled and custom themes are unaffected.
+The choice is remembered separately for each Kaizian theme, saved under `[kaizian_variants]` in Strata's `settings.toml` keyed by theme name (for example `tokyo-night = "lighter"`). It applies before Settings opens and live across windows, menus, dialogs, icons, and previews. Switching Kaizian themes restores the variant last chosen for that theme, or Darker for a theme without one. Turning off Follow Kaizian disables the selector but remembers its value; bundled and custom themes are unaffected.
 
 Syntax colors follow Quattro's named `magenta`, `green`, `orange`, `cyan`, and `yellow` colors. Older terminal palettes can supply `color5` for keywords, `color2` for strings, `color9` for constants, and `color3` for types. Missing colors retain the existing source-palette or derived fallback. Quattro values load in the same canonical hex form as custom theme files; unparsable values count as missing.
 
-The system option is not shown when a valid Quattro current-theme state is unavailable. If that state disappears while Strata is running, following turns off and Strata returns to the selected built-in theme. If it only becomes invalid, for example midway through an Omarchy theme switch, the last applied Omarchy palette stays in use until the next valid change. Legacy Omarchy theme layouts and alacritty-based color extraction are intentionally unsupported.
+The system option is not shown when a valid Quattro current-theme state is unavailable. If that state disappears while Strata is running, following turns off and Strata returns to the selected built-in theme. If it only becomes invalid, for example midway through a Kaizian theme switch, the last applied Kaizian palette stays in use until the next valid change. Legacy Kaizian theme layouts and alacritty-based color extraction are intentionally unsupported.

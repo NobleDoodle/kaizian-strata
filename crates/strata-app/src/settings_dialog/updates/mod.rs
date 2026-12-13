@@ -831,7 +831,7 @@ fn handle_available_action(app: &mut App, tx: &mut Tx) {
                 launch_managed_update(app, UpdateMethod::Aur);
             }
         }
-        UpdateMethod::Omarchy => launch_managed_update(app, UpdateMethod::Omarchy),
+        UpdateMethod::Kaizian => launch_managed_update(app, UpdateMethod::Kaizian),
         UpdateMethod::InPlace => {
             let channel = shell::live_update_preferences(app).1;
             if !offer_still_eligible(channel, release_kind) {

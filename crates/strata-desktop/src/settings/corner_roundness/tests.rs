@@ -6,7 +6,7 @@ use super::{CornerRoundness, default_corner_roundness, default_corner_roundness_
 use crate::settings::{Preferences, parse_preferences};
 
 #[test]
-fn omarchy_marker_detection_and_deserialization_clamping() {
+fn kaizian_marker_detection_and_deserialization_clamping() {
     let check_env = |os: Option<&str>, sys: bool, usr: bool, want| {
         let dir = tempfile::tempdir().expect("ok");
         let (os_p, sys_p, usr_p) = (
@@ -29,13 +29,13 @@ fn omarchy_marker_detection_and_deserialization_clamping() {
         );
     };
     check_env(
-        Some("ID=\"Omarchy\"\n"),
+        Some("ID=\"Kaizian\"\n"),
         false,
         false,
         CornerRoundness::SQUARE,
     );
     check_env(
-        Some("ID='omarchy'\n"),
+        Some("ID='kaizian'\n"),
         false,
         false,
         CornerRoundness::SQUARE,
@@ -43,7 +43,7 @@ fn omarchy_marker_detection_and_deserialization_clamping() {
     check_env(Some("ID=arch\n"), true, false, CornerRoundness::SQUARE);
     check_env(Some("ID=arch\n"), false, true, CornerRoundness::SQUARE);
     check_env(
-        Some("ID=arch\nID_LIKE=omarchy\n"),
+        Some("ID=arch\nID_LIKE=kaizian\n"),
         false,
         false,
         CornerRoundness::DEFAULT,

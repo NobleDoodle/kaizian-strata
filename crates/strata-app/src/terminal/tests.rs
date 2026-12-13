@@ -17,9 +17,9 @@ use strata_core::model::Location;
 use strata_kit::icons::IconName;
 
 use super::{
-    Emulator, OMARCHY_PRESENTATION_LAUNCHER,
+    Emulator, KAIZIAN_PRESENTATION_LAUNCHER,
     launcher::{PREFERRED_LAUNCHER, preferred_command, spawn_reaped_receiver},
-    omarchy_presentation_command, open_focused_folder,
+    kaizian_presentation_command, open_focused_folder,
 };
 use crate::{
     App,
@@ -124,7 +124,7 @@ fn assert_err(h: &mut Offscreen, msg: &str) {
 }
 
 #[test]
-fn spawn_reaped_omarchy_launcher_and_ghostty_resolution() {
+fn spawn_reaped_kaizian_launcher_and_ghostty_resolution() {
     let (on_ui, pid, missing) = std::thread::spawn(|| {
         strata_core::util::ui_thread::mark();
         let (tx, rx) = mpsc::channel();
@@ -172,15 +172,15 @@ fn spawn_reaped_omarchy_launcher_and_ghostty_resolution() {
     }
 
     let dir = tempfile::tempdir().unwrap();
-    let launcher = dir.path().join(OMARCHY_PRESENTATION_LAUNCHER);
+    let launcher = dir.path().join(KAIZIAN_PRESENTATION_LAUNCHER);
     fs::write(&launcher, "#!/bin/sh\n").unwrap();
     fs::set_permissions(&launcher, fs::Permissions::from_mode(0o644)).unwrap();
-    assert!(omarchy_presentation_command(Some(dir.path().as_os_str()), "omarchy-update").is_none());
+    assert!(kaizian_presentation_command(Some(dir.path().as_os_str()), "kaizian-update").is_none());
     fs::set_permissions(&launcher, fs::Permissions::from_mode(0o755)).unwrap();
-    let cmd = omarchy_presentation_command(Some(dir.path().as_os_str()), "omarchy-update").unwrap();
+    let cmd = kaizian_presentation_command(Some(dir.path().as_os_str()), "kaizian-update").unwrap();
     assert_eq!(
         (cmd.get_program(), cmd.get_args().collect::<Vec<_>>()),
-        (launcher.as_os_str(), vec![OsStr::new("omarchy-update")])
+        (launcher.as_os_str(), vec![OsStr::new("kaizian-update")])
     );
 
     const DIR: &str = "--working-directory=/tmp/work";

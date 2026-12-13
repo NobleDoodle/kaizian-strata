@@ -359,7 +359,7 @@ fn available_presentation(
         UpdateMethod::InPlace => "Install update",
         UpdateMethod::Pacman => "Check again",
         UpdateMethod::Aur => aur_update_action_label(managed),
-        UpdateMethod::Omarchy => "Open Omarchy Update",
+        UpdateMethod::Kaizian => "Open Kaizian Update",
     };
     StatusPresentation::new(IconName::Downloads, "An update is available", label)
         .disabled(managed_launching)

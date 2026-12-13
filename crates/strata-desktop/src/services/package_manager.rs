@@ -27,7 +27,7 @@ impl PackageManager {
             })
         };
         let manager_for = |id: &str| match id {
-            "arch" | "omarchy" | "manjaro" | "endeavouros" => Some(Self::Pacman),
+            "arch" | "kaizian" | "manjaro" | "endeavouros" => Some(Self::Pacman),
             "debian" | "ubuntu" | "linuxmint" | "pop" => Some(Self::Apt),
             "fedora" | "rhel" | "centos" | "rocky" | "almalinux" => Some(Self::Dnf),
             "opensuse" | "opensuse-leap" | "opensuse-tumbleweed" | "sles" | "suse" => {

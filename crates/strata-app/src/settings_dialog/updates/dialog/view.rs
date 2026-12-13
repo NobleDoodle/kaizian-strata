@@ -136,7 +136,7 @@ fn primary_button_spec(active: &ActiveDialog, managed: Option<&ManagedInstall>) 
             (UpdateMethod::InPlace, UpdateOffer::Available) => "Download update",
             (UpdateMethod::InPlace, UpdateOffer::Chosen) => "Install release",
             (UpdateMethod::Aur, _) => aur_update_action_label(managed),
-            (UpdateMethod::Omarchy, _) => "Open Omarchy Update",
+            (UpdateMethod::Kaizian, _) => "Open Kaizian Update",
             (UpdateMethod::Pacman, _) => "Close",
         })
     };
@@ -299,8 +299,8 @@ fn initial_status_message(
         UpdateMethod::Aur => managed
             .map(managed_dialog_status)
             .unwrap_or_else(|| tr("This installation is managed by its package manager.")),
-        UpdateMethod::Omarchy => {
-            tr("This installation is managed by Omarchy. Run “omarchy update” to install it.")
+        UpdateMethod::Kaizian => {
+            tr("This installation is managed by Kaizian. Run “kaizian update” to install it.")
         }
         UpdateMethod::Pacman => {
             tr("This installation is managed by pacman. Install it through a full system update.")

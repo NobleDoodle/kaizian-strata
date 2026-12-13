@@ -16,8 +16,8 @@ use crate::{App, slots::Later};
 
 pub(super) const PREFERRED_LAUNCHER: &str = "xdg-terminal-exec";
 const X_TERMINAL_EMULATOR: &str = "x-terminal-emulator";
-pub(crate) const OMARCHY_PRESENTATION_LAUNCHER: &str =
-    "omarchy-launch-floating-terminal-with-presentation";
+pub(crate) const KAIZIAN_PRESENTATION_LAUNCHER: &str =
+    "kaizian-launch-floating-terminal-with-presentation";
 
 const GHOSTTY: &str = "ghostty";
 
@@ -290,13 +290,13 @@ impl Emulator {
     }
 }
 
-/// Omarchy's own launcher for its maintenance commands: a floating terminal
+/// Kaizian's own launcher for its maintenance commands: a floating terminal
 /// that keeps the output open until a key is pressed, even after a failure.
-pub(crate) fn omarchy_presentation_command(
+pub(crate) fn kaizian_presentation_command(
     path_var: Option<&OsStr>,
     command: &str,
 ) -> Option<Command> {
-    let launcher = find_on_path(path_var, OMARCHY_PRESENTATION_LAUNCHER)?;
+    let launcher = find_on_path(path_var, KAIZIAN_PRESENTATION_LAUNCHER)?;
     let mut launch = Command::new(launcher);
     launch
         .arg(command)

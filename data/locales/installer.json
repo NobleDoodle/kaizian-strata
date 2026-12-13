@@ -512,23 +512,23 @@
     "zh-CN": "安装可选的图像解码器，以预览更多格式。",
     "zh-TW": "安裝選用的影像解碼器，以預覽更多格式。"
   },
-  "installer.omarchy": {
-    "en": "Omarchy file-manager shortcuts",
-    "hu": "Omarchy fájlkezelő-gyorsbillentyűk",
-    "fr": "Raccourcis du gestionnaire de fichiers Omarchy",
-    "de": "Omarchy-Dateimanager-Tastenkürzel",
-    "es": "Atajos del gestor de archivos de Omarchy",
-    "ja": "Omarchy のファイルマネージャーショートカット",
-    "pt-BR": "Atalhos do gerenciador de arquivos do Omarchy",
-    "ko": "Omarchy 파일 관리자 단축키",
-    "vi": "Phím tắt trình quản lý tệp Omarchy",
-    "it": "Scorciatoie del gestore di file Omarchy",
-    "tr": "Omarchy dosya yöneticisi kısayolları",
-    "ru": "Горячие клавиши файлового менеджера Omarchy",
-    "zh-CN": "Omarchy 文件管理器快捷键",
-    "zh-TW": "Omarchy 檔案管理員快捷鍵"
+  "installer.kaizian": {
+    "en": "Kaizian file-manager shortcuts",
+    "hu": "Kaizian fájlkezelő-gyorsbillentyűk",
+    "fr": "Raccourcis du gestionnaire de fichiers Kaizian",
+    "de": "Kaizian-Dateimanager-Tastenkürzel",
+    "es": "Atajos del gestor de archivos de Kaizian",
+    "ja": "Kaizian のファイルマネージャーショートカット",
+    "pt-BR": "Atalhos do gerenciador de arquivos do Kaizian",
+    "ko": "Kaizian 파일 관리자 단축키",
+    "vi": "Phím tắt trình quản lý tệp Kaizian",
+    "it": "Scorciatoie del gestore di file Kaizian",
+    "tr": "Kaizian dosya yöneticisi kısayolları",
+    "ru": "Горячие клавиши файлового менеджера Kaizian",
+    "zh-CN": "Kaizian 文件管理器快捷键",
+    "zh-TW": "Kaizian 檔案管理員快捷鍵"
   },
-  "installer.omarchy_hint": {
+  "installer.kaizian_hint": {
     "en": "Replace the file-manager shortcuts. A backup is kept.",
     "hu": "Fájlkezelő gyorsbillentyűinek lecserélése. Biztonsági másolat készül.",
     "fr": "Remplacez les raccourcis du gestionnaire de fichiers. Une sauvegarde est conservée.",

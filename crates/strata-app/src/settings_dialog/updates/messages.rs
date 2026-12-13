@@ -10,7 +10,7 @@ pub(super) const LATEST_RELEASES_URL: &str = "https://github.com/lgse/strata/rel
 pub(super) fn effective_update_channel(selected: Channel, method: UpdateMethod) -> Channel {
     match method {
         UpdateMethod::InPlace | UpdateMethod::Aur => selected,
-        UpdateMethod::Omarchy | UpdateMethod::Pacman => Channel::Stable,
+        UpdateMethod::Kaizian | UpdateMethod::Pacman => Channel::Stable,
     }
 }
 
@@ -59,8 +59,8 @@ pub(super) fn installed_version_status(
             ),
         }
         .into_owned(),
-        UpdateMethod::Omarchy => {
-            rust_i18n::t!("%{version} · Managed by Omarchy", version = version).into_owned()
+        UpdateMethod::Kaizian => {
+            rust_i18n::t!("%{version} · Managed by Kaizian", version = version).into_owned()
         }
         UpdateMethod::Pacman => {
             rust_i18n::t!("%{version} · Managed by pacman", version = version).into_owned()
@@ -72,8 +72,8 @@ pub(super) fn auto_update_description(method: UpdateMethod) -> &'static str {
     match method {
         UpdateMethod::InPlace => "Look for a new release on GitHub when Strata starts.",
         UpdateMethod::Aur => "Check the AUR for a newer packaged release when Strata starts.",
-        UpdateMethod::Omarchy => {
-            "Check the Omarchy package repository for a newer release when Strata starts."
+        UpdateMethod::Kaizian => {
+            "Check the Kaizian package repository for a newer release when Strata starts."
         }
         UpdateMethod::Pacman => {
             "Check the configured package repositories for a newer release when Strata starts."
@@ -157,8 +157,8 @@ pub(super) fn available_status_localized(
             value1 = url,
             value2 = version
         ),
-        UpdateMethod::Omarchy => rust_i18n::t!(
-            "Update available: <a href=\"%{value1}\">v%{value2}</a> · Run “omarchy update” to install",
+        UpdateMethod::Kaizian => rust_i18n::t!(
+            "Update available: <a href=\"%{value1}\">v%{value2}</a> · Run “kaizian update” to install",
             value1 = url,
             value2 = version
         ),

@@ -157,7 +157,7 @@ Location: `crates/strata-fs/src/adapters/local_files/monitors.rs::BareMonitor`
 Reason: GLib's inotify backend creates, cancels and delivers every file and directory monitor
 under one global lock, and creating one walks the watched path, which blocks on a mount that
 stopped answering. Strata therefore creates and cancels every monitor (open folders, the Trash,
-its own settings files, custom themes and the Omarchy theme folders) on one serial worker thread,
+its own settings files, custom themes and the Kaizian theme folders) on one serial worker thread,
 which `gio::FileMonitor` (not `Send`) cannot cross without a wrapper.
 
 `BareMonitor` is the only value that moves a monitor between that worker and the UI thread, and

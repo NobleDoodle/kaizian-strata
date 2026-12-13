@@ -5,7 +5,7 @@ mod color;
 mod colors;
 mod file;
 mod map;
-pub mod omarchy;
+pub mod kaizian;
 mod switch;
 pub mod syntax;
 
