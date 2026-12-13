@@ -48,7 +48,7 @@ kamadak-exif = "0.6.1"
 landlock = "0.4.7"
 libc = "0.2"
 lzma-rust2 = { version = "0.26.0", default-features = false, features = ["std", "xz"] }
-mermaid-svg = "0.7.0"
+mermaid-svg = "0.8.0"
 pango = "0.22.9"
 poppler = { package = "poppler-rs", version = "0.26.0" }
 pulldown-cmark = { version = "0.13", default-features = false }
